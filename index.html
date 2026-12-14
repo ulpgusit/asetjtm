@@ -180,6 +180,7 @@ dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:
 <script>
 /* ================= KONFIGURASI ================= */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwk9HaSG6a-XGVGMC8MTSjOtgLOWCtHu2GEge8T9J4YKOU-J1EchFEqY1z-9HsoIBtRQA/exec';   // ← tempel URL Web App Apps Script di sini (atau isi lewat layar "Hubungkan" saat pertama dibuka)
+const ESRI_MAX_ZOOM = 17; // zoom tertinggi citra Esri di wilayah ini; di atasnya gambar diperbesar, bukan 'Map data not yet available'. Coba 18 bila citra di daerah Anda lebih tajam.
 /* =============================================== */
 const API = API_URL || localStorage.getItem('apiUrl') || '';
 let CFG = {feeders:['GB.1','GB.2','GB.3','GB.4','GN.1','GN.2','GN.3','GN.4','GN.5','GST.01','GST.02','GST.03','GFK.01','GFK.02','GFK.03','GMW.1','GMW.2','GMW.3','GMW.4','GMW.6','GMW.7'], prefix:'GS,AS,HG,TH,LH,LU', pangkal:'GS 01', maxEdge:150, radius:8};
@@ -510,9 +511,9 @@ async function load(fit){
 /* ---------- PETA ---------- */
 const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([1.1,97.6],10);
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
-const sat=L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,attribution:'Citra &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
-const ref=L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19}).addTo(map);
-const street=L.tileLayer(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:19,attribution:'&copy; Esri'});
+const sat=L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:ESRI_MAX_ZOOM,attribution:'Citra &copy; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+const ref=L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:ESRI_MAX_ZOOM}).addTo(map);
+const street=L.tileLayer(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:21,maxNativeZoom:ESRI_MAX_ZOOM,attribution:'&copy; Esri'});
 L.control.layers({'Satelit':sat,'Peta jalan':street},{'Nama tempat':ref},{position:'topright'}).addTo(map);
 L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
 const LN=L.layerGroup().addTo(map), LG=L.layerGroup().addTo(map), LBL=L.layerGroup().addTo(map);
