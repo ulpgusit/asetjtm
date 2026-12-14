@@ -179,7 +179,7 @@ dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:
 </dialog>
 <script>
 /* ================= KONFIGURASI ================= */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwk9HaSG6a-XGVGMC8MTSjOtgLOWCtHu2GEge8T9J4YKOU-J1EchFEqY1z-9HsoIBtRQA/exec';   // ← tempel URL Web App Apps Script di sini (atau isi lewat layar "Hubungkan" saat pertama dibuka)
+const API_URL = '';   // ← tempel URL Web App Apps Script di sini (atau isi lewat layar "Hubungkan" saat pertama dibuka)
 /* =============================================== */
 const API = API_URL || localStorage.getItem('apiUrl') || '';
 let CFG = {feeders:['GB.1','GB.2','GB.3','GB.4','GN.1','GN.2','GN.3','GN.4','GN.5','GST.01','GST.02','GST.03','GFK.01','GFK.02','GFK.03','GMW.1','GMW.2','GMW.3','GMW.4','GMW.6','GMW.7'], prefix:'GS,AS,HG,TH,LH,LU', pangkal:'GS 01', maxEdge:150, radius:8};
@@ -279,7 +279,7 @@ function parseSheet4(buf,file){
     const hd=aoa[hi].map(x=>String(x).trim()),find=re=>hd.findIndex(h=>h&&re.test(h));
     const el=hd.findIndex(h=>/^(lat|latitude|lintang|y)$/i.test(h)),eo=hd.findIndex(h=>/^(lon|lng|long|longitude|bujur|x)$/i.test(h));
     if(el>=0)cl=el;if(eo>=0)co=eo;
-    const kt=find(/time|date|waktu|tanggal/i),ka=find(/accur|akurasi|hacc|horiz/i),pc=find(/penyulang|feeder/i),sc=hd.findIndex(h=>/^section$/i.test(h)),nc=hd.findIndex(h=>/^(nama|name)$/i.test(h)),kc=find(/kapasitas|capacity|kva/i);
+    const kt=hd.findIndex(h=>h&&/time|date|waktu|tanggal/i.test(h)&&!/operasi/i.test(h)),xc=hd.findIndex(h=>/^jenis\s*aset$/i.test(h)),ka=find(/accur|akurasi|hacc|horiz/i),pc=find(/penyulang|feeder/i),sc=hd.findIndex(h=>/^section$/i.test(h)),nc=hd.findIndex(h=>/^(nama|name)$/i.test(h)),kc=find(/kapasitas|capacity|kva/i);
     const lk=hd.map((h,j)=>j).filter(j=>hd[j]&&!/file|path|url|geometry/i.test(hd[j])&&(/^(name|nama|label)$/i.test(hd[j])||/caption|keterangan|desc|remark|note|catatan|comment|cmt|konstruksi|construction|jenis|kode|tiang/i.test(hd[j])));
     const shC=/^(S|C)?C\d+$/i.test(sn.trim())?sn.trim().toUpperCase():'';
     const lc=hd.findIndex(h=>/^layer$/i.test(h));
@@ -292,20 +292,23 @@ function parseSheet4(buf,file){
       if(Math.abs(lat)>90&&Math.abs(lon)<=90){const t=lat;lat=lon;lon=t}
       if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return;
       lat=+lat.toFixed(6);lon=+lon.toFixed(6);
-      const parts=[...new Set(lk.map(j=>String(r[j]).trim()).filter(v=>v&&!/^\d+$/.test(v)&&!/\.(jpe?g|png|heic)$/i.test(v)))];
+      const parts=[...new Set(lk.map(j=>String(r[j]).trim()).filter(v=>v&&!/^\d+$/.test(v)&&!/\.(jpe?g|png|heic)$/i.test(v)&&!/^jtm_[a-z_]+$/i.test(v)))];
+      const xj=xc>=0&&/^jtm_[a-z_]+$/i.test(String(r[xc]).trim())?String(r[xc]).trim().toLowerCase():'';
       if(shC&&!parts.some(x=>/\b[SC]?C\d+\b/i.test(x)))parts.push(shC);
       const nmv=nc>=0?String(r[nc]).trim():'',praw=pc>=0?String(r[pc]).trim():'';
-      const p={lat,lon,parts,time:kt>=0?toIso(r[kt],fmt):'',acc:ka>=0?(parseFloat(String(r[ka]).replace(',','.'))||0):0,sec:secOf(sc>=0?String(r[sc]).trim():'',sn),praw,peny:praw?detectPeny(praw,true):'',nm:nmOf(nmv,sc>=0?String(r[sc]).trim():'',sn),kap:kc>=0?capNum(r[kc]):'',layer:(lc>=0&&/^[123]$/.test(String(r[lc]).trim()))?String(r[lc]).trim():'',file};
+      const p={lat,lon,parts,xj,time:kt>=0?toIso(r[kt],fmt):'',acc:ka>=0?(parseFloat(String(r[ka]).replace(',','.'))||0):0,sec:secOf(sc>=0?String(r[sc]).trim():'',sn),praw,peny:praw?detectPeny(praw,true):'',nm:nmOf(nmv,sc>=0?String(r[sc]).trim():'',sn),kap:kc>=0?capNum(r[kc]):'',layer:(lc>=0&&/^[123]$/.test(String(r[lc]).trim()))?String(r[lc]).trim():'',file};
       let best=null,bd=1.5;const ci=Math.floor(lat*5e3),cj=Math.floor(lon*5e3),kx=111320*Math.cos(lat*Math.PI/180);
       for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const q of (grid.get((ci+a)+','+(cj+b))||[])){if(q.sheets.has(sn))continue;const d=Math.hypot((lat-q.lat)*111320,(lon-q.lon)*kx);if(d<bd){bd=d;best=q}}
       if(best){
         best.parts=[...new Set([...best.parts,...parts])];
-        ['time','sec','praw','peny','nm','kap','layer'].forEach(k=>{if(!best[k])best[k]=p[k]});best.acc=best.acc||p.acc;best.sheets.add(sn);fused++;
+        ['time','sec','praw','peny','nm','kap','layer','xj'].forEach(k=>{if(!best[k])best[k]=p[k]});best.acc=best.acc||p.acc;best.sheets.add(sn);fused++;
       }else{p.sheets=new Set([sn]);pts.push(p);const k=ci+','+cj;(grid.get(k)||grid.set(k,[]).get(k)).push(p)}
     });
   });
   if(!pts.length)throw new Error('Kolom latitude/longitude tidak ditemukan, atau tidak ada baris data, di '+file+' (dicari di 30 baris pertama)'+(skip.length?'. Sheet tanpa koordinat: '+skip.join(', '):''));
   pts.forEach(q=>{q.name=q.parts.join(' ')});
+  {const seen=new Set();let rep=0;pts.forEach(q=>{if(!/\blateral\b/i.test(q.name)||/\bfco\b/i.test(q.name))return;const k=q.name.replace(/^\s*\d+\s*[.)]\s*/,'').replace(/\b[SC]?C\d+\b/ig,'').replace(/[^A-Za-z]+/g,' ').trim().toUpperCase();if(seen.has(k)){q.lat2=k;rep++}else seen.add(k)});
+   if(rep)note+='['+rep+' titik bernama lateral yang berulang dibaca sebagai tiang di cabang lateral, bukan FCO] ';}
   pts.note=note+(fused?'['+fused+' titik dari sheet berbeda digabung (jarak maks. 1,5 m)] ':'')+(skip.length?'[SHEET DILEWATI, tidak ada kolom lat/lon: '+skip.join(', ')+'] ':'');
   pts.fnote=wb.SheetNames.join(' ')+' '+ttl;return pts;
 }
@@ -361,17 +364,20 @@ function rebuild(peny){
   const ML=new Set(),CL=new Set();
   S.dec.filter(d=>d.peny===peny).forEach(d=>{const s=/gabung/i.test(d.k)?ML:CL;s.add(d.a+'|'+d.b);s.add(d.b+'|'+d.a)});
   const dxy=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),sg=o=>o.acc>0?o.acc:5;
-  const sameName=(a,b)=>!!(a.nama&&b.nama&&norm(a.nama)===norm(b.nama));
-  const isT=o=>o.jenis==='jtm_tiang',isGT=j=>/^jtm_(trafo|gardu)$/.test(j);
+  const nk=s=>{const t=norm(s).replace(/[^A-Z0-9]/g,''),m=/^([A-Z]+)0*(\d+)$/.exec(t);return m?[m[1],m[2]]:[t,'']};
+  const sameName=(a,b)=>{if(!a.nama||!b.nama)return false;const x=nk(a.nama),y=nk(b.nama);return x[0]===y[0]&&x[1]===y[1]};
+  const trunc=(a,b)=>{if(!a.nama||!b.nama)return false;const x=nk(a.nama),y=nk(b.nama);if(x[0]!==y[0]||!x[1]||!y[1]||x[1]===y[1])return false;const [s1,l1]=x[1].length<y[1].length?[x[1],y[1]]:[y[1],x[1]];return s1.length>=2&&l1.length===s1.length+1&&l1.startsWith(s1)};
+  const isT=o=>o.jenis==='jtm_tiang',isGT=j=>/^jtm_(trafo|gardu)$/.test(j),fam=j=>isGT(j)?'GT':/^jtm_lbsm?$/.test(j)?'LB':j;
   const compat=(a,b)=>{
-    if(a.nama&&b.nama&&!sameName(a,b))return false;
-    if(!isT(a)&&!isT(b)&&a.jenis!==b.jenis&&!(isGT(a.jenis)&&isGT(b.jenis)))return false;
+    if(a.nama&&b.nama&&!sameName(a,b)&&!trunc(a,b))return false;
+    if(!isT(a)&&!isT(b)&&fam(a.jenis)!==fam(b.jenis))return false;
     return true;
   };
   const gate=(a,b)=>{
     const sn=sameName(a,b);let g=sn?R0*15/8:R0;
     if(a.acc||b.acc)g=Math.max(g,Math.min(30,2.5*Math.hypot(sg(a),sg(b))));
     if(!sn&&a.file===b.file&&a.file!=='master')g=Math.min(g,3);
+    if(trunc(a,b))g=Math.min(g,3);
     return g;
   };
   const cl=O.map(o=>({m:[o]}));O.forEach((o,i)=>o.c=cl[i]);
@@ -392,8 +398,8 @@ function rebuild(peny){
     const sf=a.file===b.file&&a.file!=='master';
     if(d<=g&&!CL.has(a.id+'|'+b.id)&&okMerge(a.c,b.c)){
       merge(a.c,b.c);
-      const amb=(cnt[a.id]||0)>1||(cnt[b.id]||0)>1;
-      if(amb||sf)rev.push({a,b,d,state:'gabung',why:sf?'Dua titik sangat dekat dalam satu file (kemungkinan titik ganda)':amb?'Lebih dari satu kandidat dalam radius':'Jarak agak jauh untuk dianggap sama'});
+      const amb=d>1.5&&((cnt[a.id]||0)>1||(cnt[b.id]||0)>1); /* titik yang praktis berimpit (<=1,5 m) tidak perlu ditinjau */
+      if(amb||sf||trunc(a,b))rev.push({a,b,d,state:'gabung',why:trunc(a,b)?'Kode gardu tampak terpotong ('+a.nama+' / '+b.nama+'), dianggap sama':sf?'Dua titik sangat dekat dalam satu file (kemungkinan titik ganda)':amb?'Lebih dari satu kandidat dalam radius':'Jarak agak jauh untuk dianggap sama'});
     }else{
       rev.push({a,b,d,state:'pisah',why:CL.has(a.id+'|'+b.id)?'Keputusan Anda: dipisah':sameName(a,b)&&d>g?'Kode sama tetapi jarak jauh':d>g?'Di luar radius, mungkin sama':'Terblokir (konflik bergabung)'});
     }
@@ -404,8 +410,10 @@ function rebuild(peny){
     const ms=c.m.slice().sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0),L=ms[ms.length-1];
     const lastv=k=>{for(let i=ms.length-1;i>=0;i--){const v=ms[i][k];if(v!==''&&v!=null)return v}return ''};
     const sp=ms.filter(o=>!isT(o)),spn=sp.filter(o=>o.nama).pop();
+    let nmF=spn?spn.nama:'';sp.forEach(o=>{if(o.nama&&nmF&&o.nama!==nmF&&trunc(o,{nama:nmF})&&nk(o.nama)[1].length>nk(nmF)[1].length)nmF=o.nama});
+    let jF=sp.length?sp[sp.length-1].jenis:'jtm_tiang';if(jF==='jtm_lbs'&&sp.some(o=>o.jenis==='jtm_lbsm'))jF='jtm_lbsm';
     const r={};H.forEach(h=>r[h]='');
-    Object.assign(r,{Penyulang:peny,'Jenis Aset':sp.length?sp[sp.length-1].jenis:'jtm_tiang',Nama:spn?spn.nama:'',Latitude:L.lat,Longitude:L.lon,Konstruksi:lastv('kons'),Layer:(l=>/^[123]$/.test(l)?+l:l)(lastv('layer')),Section:lastv('sec'),Kapasitas:(k=>k===''?'':+k)(lastv('kap')),'Waktu Titik':L.time,'Sumber File':L.file,Keterangan:L.file==='master'?L.label:[L.ket,'label: '+L.label,L.time?'titik '+String(L.time).slice(0,10):'',ms.length>1?ms.length+' observasi':''].filter(Boolean).join(' | ')});
+    Object.assign(r,{Penyulang:peny,'Jenis Aset':jF,Nama:nmF,Latitude:L.lat,Longitude:L.lon,Konstruksi:lastv('kons'),Layer:(l=>/^[123]$/.test(l)?+l:l)(lastv('layer')),Section:lastv('sec'),Kapasitas:(k=>k===''?'':+k)(lastv('kap')),'Waktu Titik':L.time,'Sumber File':L.file,Keterangan:L.file==='master'?L.label:[L.ket,'label: '+L.label,L.time?'titik '+String(L.time).slice(0,10):'',ms.length>1?ms.length+' observasi':''].filter(Boolean).join(' | ')});
     rowsNew.push(r);
   });
   const old=master.filter(r=>norm(r.Penyulang)===norm(peny)),used=new Set(),MAN=['Kode','Section','Tanggal Operasi','Kapasitas','Jumlah Jurusan','Merk','Vendor','Nomor Seri'];
@@ -705,7 +713,10 @@ async function preview(){
     let repl=0;if($('repl').checked){const nm=new Set(FILES.map(f=>f.name)),b4=S.obs.length;S.obs=S.obs.filter(o=>!(o.file!=='master'&&nm.has(o.file)));repl=b4-S.obs.length}
     const have=new Set(S.obs.map(o=>o.id)),imp=[];let added=0,dup=0;
     FILES.forEach(f=>{const p=f.peny;let n=0;
-      f.pts.forEach(pt=>parseLabel(pt.name).forEach((it,ii)=>{
+      f.pts.forEach(pt=>parseLabel(pt.name).forEach((it0,ii)=>{
+        let it=it0;
+        if(pt.xj&&JENIS[pt.xj]&&!(pt.xj==='jtm_tiang'&&it.kode)&&!(pt.lat2&&pt.xj==='jtm_fco_jar'))it={...it,jenis:pt.xj,flag:''};
+        if(pt.lat2&&it.jenis==='jtm_fco_jar')it={...it,jenis:it.kode?'jtm_trafo':'jtm_tiang'};
         const own=ownerOf(pt.name,p)||p,id=hid([own,pt.time,pt.lat,pt.lon,pt.name,ii].join('|'));
         if(have.has(id)){dup++;return}have.add(id);added++;n++;
         const fc=it.jenis==='jtm_fco_jar'?fcoName(it,pt):null;
