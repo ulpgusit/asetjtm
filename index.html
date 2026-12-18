@@ -223,7 +223,7 @@ dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:
 </dialog>
 <script>
 /* ================= KONFIGURASI ================= */
-const API_URL = 'https://script.google.com/macros/s/AKfycbwk9HaSG6a-XGVGMC8MTSjOtgLOWCtHu2GEge8T9J4YKOU-J1EchFEqY1z-9HsoIBtRQA/exec';   // ← tempel URL Web App Apps Script di sini (atau isi lewat layar "Hubungkan" saat pertama dibuka)
+const API_URL = '';   // ← tempel URL Web App Apps Script di sini (atau isi lewat layar "Hubungkan" saat pertama dibuka)
 const ESRI_MAX_ZOOM = 17; // zoom tertinggi citra Esri di wilayah ini; di atasnya gambar diperbesar, bukan 'Map data not yet available'. Coba 18 bila citra di daerah Anda lebih tajam.
 /* =============================================== */
 const API = API_URL || localStorage.getItem('apiUrl') || '';
@@ -608,9 +608,7 @@ function numbering(pp){
   if(!out)out={rows:master.map(r=>({...r})),log:[],peny};
   const rs=out.rows.filter(r=>norm(r.Penyulang)===norm(peny)&&isFinite(parseFloat(r.Latitude))&&isFinite(parseFloat(r.Longitude)));
   if(!rs.length)return;
-  const pk=norm(CFG.pangkal||'GS 01');let note='';
-  let root=rs.find(r=>norm(r.Nama)===pk);
-  if(!root){root=rs.slice().sort((a,b)=>String(a['Waktu Titik']||'~')<String(b['Waktu Titik']||'~')?-1:1)[0];note=' Pangkal tidak ditemukan, dipakai titik tertua.'}
+  const rt=rootOf(rs),root=rt.r,note=' Pangkal: '+rt.how+'.';
   const ky=111320,kx=ky*Math.cos(parseFloat(root.Latitude)*Math.PI/180);
   const N=rs.map(r=>({r,x:parseFloat(r.Longitude)*kx,y:parseFloat(r.Latitude)*ky,p:null,ch:[]}));
   const mx=+CFG.maxEdge||150,R0=N.find(n=>n.r===root),dd=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
@@ -703,9 +701,18 @@ function render(fit){
   drawLines(v);drawLabels();drawSel();
   if(fit&&v.length)map.fitBounds(L.latLngBounds(v.map(r=>[+r.Latitude,+r.Longitude])),{padding:[40,40],maxZoom:18});
 }
+/* Titik pangkal: (1) titik terdekat ke koordinat pangkal penyulang (sheet Pangkal), (2) titik bernama sesuai NAMA_PANGKAL, (3) titik paling awal dititik */
+function rootOf(rows){
+  if(!rows.length)return null;
+  const peny=String(rows[0].Penyulang),k=(CFG.pangkalKoord||{})[peny];
+  if(k){let b=null,bd=1e18;rows.forEach(r=>{const d=dist([+r.Latitude,+r.Longitude],k);if(d<bd){bd=d;b=r}});
+    return {r:b,d:bd,how:'koordinat pangkal, titik terdekat '+(b.Nama||jn(b['Jenis Aset']))+' ('+Math.round(bd)+' m)'}}
+  const pk=norm(CFG.pangkal||'GS 01'),n=rows.find(r=>norm(r.Nama)===pk);if(n)return {r:n,d:0,how:'titik bernama '+CFG.pangkal};
+  return {r:rows.slice().sort((a,b)=>String(a['Waktu Titik']||'~')<String(b['Waktu Titik']||'~')?-1:1)[0],d:0,how:'titik paling awal dititik (koordinat pangkal belum diatur)'};
+}
 function mst(rows){
-  if(rows.length<2)return [];const pk=norm(CFG.pangkal);
-  const root=rows.find(r=>norm(r.Nama)===pk)||rows.slice().sort((a,b)=>String(a['Waktu Titik']||'~')<String(b['Waktu Titik']||'~')?-1:1)[0];
+  if(rows.length<2)return [];
+  const root=rootOf(rows).r;
   const ky=111320,kx=ky*Math.cos(+root.Latitude*Math.PI/180),N=rows.map(r=>({r,x:+r.Longitude*kx,y:+r.Latitude*ky})),R0=N.find(n=>n.r===root),best=new Map(),E=[];
   N.forEach(n=>{if(n!==R0)best.set(n,[Math.hypot(n.x-R0.x,n.y-R0.y),R0])});
   while(best.size){let k=null,bv=1e18;best.forEach((v,n)=>{if(v[0]<bv){bv=v[0];k=n}});const p=best.get(k)[1];best.delete(k);if(bv>CFG.maxEdge)break;E.push([p.r,k.r]);best.forEach((v,n)=>{const d=Math.hypot(n.x-k.x,n.y-k.y);if(d<v[0])best.set(n,[d,k])})}
@@ -741,7 +748,7 @@ function showDetail(r){
   d.querySelector('[data-a="more"]').onclick=()=>{const p=map.latLngToContainerPoint([+r.Latitude,+r.Longitude]);showCtx(r,{containerPoint:p})};
   d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>batalKoreksi(b.dataset.k));
 }
-const ACTS=[['gmaps','Buka di Google Maps'],['nav','Navigasi ke titik ini'],['sv','Street View di lokasi ini'],['copy','Salin koordinat'],['name','Salin nama aset'],['wa','Bagikan ke WhatsApp'],['measure','Ukur jarak dari titik ini'],['detail','Lihat detail'],['edit','Edit aset (PIN)'],['pathA','Pilih jalur dari titik ini… (PIN)'],['hilir','Pilih dari titik ini ke hilir (PIN)']];
+const ACTS=[['gmaps','Buka di Google Maps'],['nav','Navigasi ke titik ini'],['sv','Street View di lokasi ini'],['copy','Salin koordinat'],['name','Salin nama aset'],['wa','Bagikan ke WhatsApp'],['measure','Ukur jarak dari titik ini'],['detail','Lihat detail'],['edit','Edit aset (PIN)'],['pathA','Pilih jalur dari titik ini… (PIN)'],['hilir','Pilih dari titik ini ke hilir (PIN)'],['pangkal','Jadikan titik pangkal penyulang (admin)']];
 function showCtx(r,e){
   const c=$('ctx');c.innerHTML='<div class="ch"></div>'+ACTS.map(a=>'<button role="menuitem" data-a="'+a[0]+'">'+a[1]+'</button>').join('');
   c.querySelector('.ch').textContent=(r.Nama||jn(r['Jenis Aset']))+', '+r.Penyulang;
@@ -760,6 +767,7 @@ function act(a,r){
   else if(a==='wa')o('https://wa.me/?text='+encodeURIComponent((r.Nama||jn(r['Jenis Aset']))+' ('+jn(r['Jenis Aset'])+', '+r.Penyulang+')\n'+gmaps(r)));
   else if(a==='measure'){MEAS=r;toast('Pilih titik kedua untuk mengukur jarak')}
   else if(a==='detail')showDetail(r);
+  else if(a==='pangkal')requirePin(()=>setPangkal(String(r.Penyulang),ll6(r)),true);
   else if(a==='edit')requirePin(()=>{if(VIEW)return toast('Tutup pratinjau impor dulu',true);editForm(r)});
   else if(a==='pathA')requirePin(()=>{if(VIEW)return toast('Tutup pratinjau impor dulu',true);PATHA=r;toast('Ketuk titik tujuan untuk memilih semua aset di jalurnya')});
   else if(a==='hilir')requirePin(()=>{if(VIEW)return toast('Tutup pratinjau impor dulu',true);const t=treeOf(r.Penyulang);if(!t.par.has(r))return toast('Titik ini tidak terhubung garis sambungan',true);
@@ -796,11 +804,13 @@ async function saveWb(wb,name){
   for(const n of Object.keys(z.files))if(n.startsWith('xl/worksheets/sheet')&&n.endsWith('.xml')){const x=await z.files[n].async('string');z.file(n,x.replace('<sheetView workbookViewId="0"/>','<sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView>'))}
   const a=document.createElement('a');a.href=URL.createObjectURL(await z.generateAsync({type:'blob',compression:'DEFLATE'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 const ymdNow=()=>{const d=new Date(),p2=x=>String(x).padStart(2,'0');return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())};
+/* nilai sel ekspor: koordinat sebagai teks bertitik desimal (1.289993), tidak ikut format koma Excel/Sheets Indonesia */
+const cellOut=(r,h)=>{const v=r[h]==null?'':r[h];if((h==='Latitude'||h==='Longitude')&&v!==''&&isFinite(+String(v).replace(',','.')))return String(+String(v).replace(',','.'));return v};
 const natCmp=(a,b)=>String(a).localeCompare(String(b),'id',{numeric:true,sensitivity:'base'});
 const sortAset=rs=>rs.slice().sort((a,b)=>natCmp(a.Penyulang,b.Penyulang)||natCmp(a.Nama,b.Nama));
 async function dlXlsx(){
   const v=visible();if(!v.length)return toast('Tidak ada aset pada filter ini',true);
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...sortAset(v).map(r=>H.map(h=>r[h]))]),'Aset');
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...sortAset(v).map(r=>H.map(h=>cellOut(r,h)))]),'Aset');
   await saveWb(wb,'aset_jtm_'+ymdNow()+'.xlsx')}
 /* versi 2: satu sheet per jenis aset. Urutan: PENYULANG, RECLOSER, LBS, FCO, TRAFO, TIANG, lalu jenis lain otomatis */
 const SHEET_BASE=['PENYULANG','RECLOSER','LBS','FCO','TRAFO','TIANG'];
@@ -812,7 +822,7 @@ async function dlXlsxJenis(){
   by.PENYULANG=[...new Set(v.map(r=>String(r.Penyulang)).filter(Boolean))].sort(natCmp).map(p=>{const t=treeOf(p),rt=t.root,n=v.filter(r=>String(r.Penyulang)===p).length,o={};H.forEach(h=>o[h]='');
     return Object.assign(o,{Penyulang:p,Nama:p,Latitude:rt?+rt.Latitude:'',Longitude:rt?+rt.Longitude:'',Keterangan:(rt?'Titik pangkal: '+(rt.Nama||jn(rt['Jenis Aset']))+'. ':'')+n+' aset pada unduhan ini'})});
   const names=[...SHEET_BASE.filter(n=>by[n]&&by[n].length),...Object.keys(by).filter(n=>!SHEET_BASE.includes(n)).sort(natCmp)];
-  const wb=XLSX.utils.book_new();names.forEach(n=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...(n==='PENYULANG'?by[n]:sortAset(by[n])).map(r=>H.map(h=>r[h]))]),n));
+  const wb=XLSX.utils.book_new();names.forEach(n=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...(n==='PENYULANG'?by[n]:sortAset(by[n])).map(r=>H.map(h=>cellOut(r,h)))]),n));
   await saveWb(wb,'aset_jtm_per_jenis_'+ymdNow()+'.xlsx');toast(v.length+' aset diunduh dalam '+names.length+' sheet')}
 $('btnXlsx').onclick=()=>requirePin(dlXlsx);$('btnXlsx2').onclick=()=>requirePin(dlXlsxJenis);$('btnKmz').onclick=()=>requirePin(dlKmz);
 
@@ -1123,8 +1133,9 @@ function renderSaran(){
   sel.innerHTML=ps.map(p=>'<option>'+esc(p)+'</option>').join('');sel.value=ps.includes(cur)?cur:(ps[0]||'');
   const box=$('saranList');box.textContent='';
   if(!sel.value){box.innerHTML='<div class="card">Belum ada data aset.</div>';return}
+  box.append(pangkalCard(sel.value));
   const ign=IGN(),list=saranFor(sel.value).filter(x=>!ign.has(x.key));
-  if(!list.length){box.innerHTML='<div class="card">Tidak ada saran untuk penyulang ini.</div>';return}
+  if(!list.length){const d=document.createElement('div');d.className='card';d.textContent='Tidak ada saran lain untuk penyulang ini.';box.append(d);return}
   const TAG={seg:'Section',eja:'Penulisan',kurang:'Data belum lengkap'};
   list.forEach(x=>{
     const c=document.createElement('div');c.className='card sg';
@@ -1151,6 +1162,46 @@ function renderSaran(){
       if(!confirm('Ubah Section untuk '+items.length+' aset?'))return;
       ok.disabled=true;const n=await kirimKoreksi(items);ok.disabled=false;if(n>0)renderSaran()};
   });
+}
+
+/* ================= TITIK PANGKAL ================= */
+const KRE=/^-?\d{1,2}(\.\d+)?,-?\d{1,3}(\.\d+)?$/;
+async function setPangkal(peny,koord){
+  try{
+    const j=await apiPost({action:'pangkal',pin:PIN,peny,koord,petugas:$('petugas').value.trim()||ROLE});
+    CFG.pangkalKoord=j.pangkal||{};render();
+    toast(koord?'Titik pangkal '+peny+' disimpan':'Koordinat pangkal '+peny+' dihapus');
+    if(DATA.rows.some(r=>String(r.Penyulang)===peny)&&confirm('Nomori ulang tiang '+peny+' dengan pangkal ini sekarang? Hasilnya tampil sebagai pratinjau dulu sebelum disimpan.'))prosesUlang([peny]);
+    else renderSaran();
+  }catch(e){toast(e.message,true)}
+}
+/* Bangun ulang penyulang dari data tersimpan tanpa file baru (mis. setelah pangkal diubah) */
+async function prosesUlang(list){
+  if(VIEW)return toast('Tutup pratinjau impor dulu',true);
+  if(FILES.length&&!confirm('Daftar file di tab Impor akan dikosongkan. Lanjutkan?'))return;
+  FILES=[];renderFiles();
+  try{
+    const j=await apiGet({action:'obs',peny:list.join(',')});useSnapshot(j);
+    S.obs=obsFrom(j.obsHeader,j.obs);S.dec=decFrom(j.decHeader,j.dec);S.review=[];master=DATA.rows.map(r=>({...r}));out=null;
+    list.forEach(boot);S.stat={added:0,dup:0,repl:0};S.sel=list;recompute();PREV={imp:[]};
+    document.querySelector('[data-tab="impor"]').click();showPreview();toast('Pratinjau siap. Periksa nomor tiang di peta, lalu Simpan.');
+  }catch(e){toast(e.message,true)}
+}
+function pangkalCard(p){
+  const t=treeOf(p),rt=rootOf(t.rows),k=(CFG.pangkalKoord||{})[p],adm=ROLE==='admin',c=document.createElement('div');c.className='card sg';
+  c.innerHTML='<span class="tag">Titik pangkal</span><h3>Pangkal '+esc(p)+'</h3><p class="mut">Menentukan urutan nomor tiang dan garis sambungan. Sekarang memakai: '+(rt?esc(rt.how):'belum ada data')+'.</p>'+
+    (rt&&k&&rt.d>50?'<p class="mut" style="color:var(--warn)">Titik data terdekat berjarak '+Math.round(rt.d)+' m dari koordinat pangkal. Mungkin titik pangkal belum dititik, atau koordinatnya keliru.</p>':'')+
+    '<div class="row"><input value="'+esc(k?k.join(','):'')+'" placeholder="lintang,bujur, mis. 1.289993,97.616168" aria-label="Koordinat pangkal '+esc(p)+'"'+(adm?'':' disabled')+'></div>'+
+    '<div class="row">'+(adm?'<button class="btn volt" data-a="sv">Simpan pangkal</button><button class="btn alt" data-a="gps">Isi dari lokasi saya</button>':'')+
+    '<button class="btn alt" data-a="lihat">Lihat pangkal di peta</button><button class="btn alt" data-a="ulang">Nomori ulang '+esc(p)+'</button></div>'+
+    '<p class="mut" style="margin-top:8px;font-size:.8rem">'+(adm?'Bisa juga dari peta: klik kanan / tekan lama titik pangkal, lalu "Jadikan titik pangkal penyulang". Kosongkan lalu Simpan untuk kembali ke cara otomatis.':'Mengubah titik pangkal khusus admin.')+'</p>';
+  const inp=c.querySelector('input'),on=(a,f)=>{const b=c.querySelector('[data-a="'+a+'"]');if(b)b.onclick=f};
+  on('sv',()=>{const v=inp.value.trim().replace(/\s+/g,'');if(v&&!KRE.test(v))return toast('Format: lintang,bujur dengan titik desimal, mis. 1.289993,97.616168',true);setPangkal(p,v)});
+  on('gps',()=>{if(!navigator.geolocation)return toast('Perangkat ini tidak mendukung lokasi',true);
+    navigator.geolocation.getCurrentPosition(pos=>{inp.value=pos.coords.latitude.toFixed(6)+','+pos.coords.longitude.toFixed(6);toast('Lokasi diisi (akurasi ±'+Math.round(pos.coords.accuracy)+' m). Tekan Simpan pangkal.')},e=>toast('Lokasi tidak tersedia: '+e.message,true),{enableHighAccuracy:true,timeout:15000})});
+  on('lihat',()=>{if(rt)showSel([rt.r],true)});
+  on('ulang',()=>requirePin(()=>prosesUlang([p])));
+  return c;
 }
 
 /* ================= RIWAYAT ================= */
