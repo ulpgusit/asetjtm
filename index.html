@@ -30,7 +30,7 @@ nav button.on{background:var(--ink2);color:#fff;box-shadow:inset 0 -2px 0 var(--
 main{flex:1;position:relative;min-height:0}
 main>section{position:absolute;inset:0}
 #map{position:absolute;inset:0;background:#0d1b21}
-.panel{position:absolute;z-index:800;background:var(--card);border-radius:10px;box-shadow:0 10px 32px rgba(8,20,26,.35)}
+.panel{position:absolute;z-index:1100;background:var(--card);border-radius:10px;box-shadow:0 10px 32px rgba(8,20,26,.35)}
 #filter{top:10px;left:54px;width:292px;max-height:calc(100% - 20px);overflow:auto;padding:12px 14px}
 #detail{top:10px;right:10px;width:330px;max-height:calc(100% - 20px);overflow:auto;padding:12px 14px}
 .ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ph b{font-size:1rem}.ph small{color:var(--mut)}
@@ -49,13 +49,13 @@ main>section{position:absolute;inset:0}
 .btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 .btn.volt{background:var(--volt);color:var(--ink)}
 .btn:disabled{opacity:.5;cursor:default}
-.fab{position:absolute;z-index:700;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:9px 12px;box-shadow:0 4px 14px rgba(0,0,0,.35);font-weight:500}
+.fab{position:absolute;z-index:1050;border:0;border-radius:8px;background:#fff;color:var(--ink);padding:9px 12px;box-shadow:0 4px 14px rgba(0,0,0,.35);font-weight:500}
 #fOpen{top:10px;left:54px}
 #btnLoc{right:10px;bottom:34px;width:44px;height:44px;padding:0;font-size:1.2rem}
 #btnLoc.on{background:#1a73e8;color:#fff}
-#pvBanner{position:absolute;z-index:850;top:10px;left:50%;transform:translateX(-50%);background:var(--volt);color:var(--ink);padding:8px 10px 8px 14px;border-radius:8px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);font-weight:500;white-space:nowrap}
+#pvBanner{position:absolute;z-index:1150;top:10px;left:50%;transform:translateX(-50%);background:var(--volt);color:var(--ink);padding:8px 10px 8px 14px;border-radius:8px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.35);font-weight:500;white-space:nowrap}
 #pvBanner button{border:1px solid var(--ink);background:transparent;border-radius:6px;padding:4px 8px}
-.ctx{position:absolute;z-index:900;background:#fff;border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.4);min-width:220px;padding:5px;overflow:hidden}
+.ctx{position:absolute;z-index:1200;max-height:calc(100% - 12px);overflow:auto;background:#fff;border-radius:9px;box-shadow:0 10px 30px rgba(0,0,0,.4);min-width:220px;padding:5px;overflow:hidden}
 .ctx .ch{padding:8px 11px 6px;font-weight:600;font-size:.9rem;border-bottom:1px solid var(--line);margin-bottom:4px}
 .ctx button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 11px;border-radius:6px;color:var(--ink)}
 .ctx button:hover,.ctx button:focus-visible{background:#eef3f5}
@@ -69,7 +69,21 @@ main>section{position:absolute;inset:0}
 .kv{width:100%;border-collapse:collapse;font-size:.86rem}
 .kv th{text-align:left;color:var(--mut);font-weight:400;padding:4px 8px 4px 0;vertical-align:top;white-space:nowrap}
 .kv td{padding:4px 0;word-break:break-word}
-#tab-impor{overflow:auto;padding:18px 16px 40px}
+#tab-impor,.pg{overflow:auto;padding:18px 16px 40px}
+#fSelect{right:10px;bottom:86px;width:44px;height:44px;padding:0;font-size:.78rem}
+#fSelect.on{background:var(--volt)}
+#selbar{left:50%;transform:translateX(-50%);bottom:24px;width:min(580px,calc(100% - 20px));padding:10px 12px;z-index:1120}
+.sbh{display:flex;align-items:center;gap:10px}.sbh small{flex:1}
+.sbr{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.sbr select,.sbr input{padding:7px 8px;border:1px solid var(--line);border-radius:7px;flex:1;min-width:130px;background:#fff}
+.ef{display:grid;grid-template-columns:112px 1fr;gap:6px 8px;align-items:center;font-size:.86rem}
+.ef label{color:var(--mut)}.ef input,.ef select,.ef textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;background:#fff}
+.kb{display:inline-block;background:#fff4c2;color:#6b5200;border-radius:4px;padding:0 5px;font-size:.72rem;margin-left:4px;font-weight:500}
+.btn.danger{background:var(--err)}
+details.hist{margin-top:12px;font-size:.84rem}details.hist summary{cursor:pointer;color:var(--mut)}
+.hi{padding:6px 0;border-bottom:1px solid var(--line)}.hi small{display:block;color:var(--mut)}.hi.off{opacity:.55}.hi .sm{margin-top:4px}
+.sg h3{margin:0 0 4px}.sg .row input:not([type=checkbox]),.sg .row select{flex:1;min-width:200px;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fff}
+.sg .tag{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
 .wrap{max-width:900px;margin:0 auto}
 h2{font-size:1.25rem;margin:0 0 4px}h3{font-size:1rem;margin:18px 0 6px}
 .mut{color:var(--mut);font-size:.88rem;margin:0 0 12px}
@@ -101,6 +115,8 @@ dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:
 .err{color:var(--err);font-size:.85rem;min-height:1.2em}
 #busy{position:absolute;inset:0;z-index:1500;background:rgba(16,34,43,.45);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500}
 @media (max-width:700px){
+  nav button{padding:7px 8px}#who{display:none}header{gap:4px;flex-wrap:nowrap}.hbtn{padding:6px 10px}
+  #selbar{bottom:0;left:0;right:0;transform:none;width:auto;border-radius:14px 14px 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .brand span{display:none}
   #filter,#detail{left:0;right:0;top:auto;bottom:0;width:auto;max-height:62%;border-radius:14px 14px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
   #fOpen{left:54px}
@@ -112,7 +128,7 @@ dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:
 <body>
 <header>
   <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="#f5c400"/></svg><span>Peta Aset JTM</span></div>
-  <nav><button data-tab="peta" class="on">Peta</button><button data-tab="impor">Impor</button></nav>
+  <nav><button data-tab="peta" class="on">Peta</button><button data-tab="impor">Impor</button><button data-tab="saran">Saran</button><button data-tab="riwayat">Riwayat</button></nav>
   <span id="who"></span>
   <button id="btnPin" class="hbtn">Masuk PIN</button>
 </header>
@@ -129,23 +145,29 @@ dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:
       <div id="fJenis" class="chips"></div>
       <label class="opt"><input type="checkbox" id="fLine"> Garis sambungan (usulan)</label>
       <label class="opt"><input type="checkbox" id="fNum" checked> Nama di peta saat diperbesar</label>
-      <div class="row"><button class="btn alt" id="btnFit">Pas ke hasil filter</button><button class="btn alt" id="btnXlsx">Unduh xlsx</button></div>
+      <div class="row"><button class="btn alt" id="btnFit">Pas ke hasil filter</button><button class="btn alt" id="btnXlsx">Unduh xlsx (1 sheet)</button><button class="btn alt" id="btnXlsx2">Unduh xlsx per jenis</button><button class="btn alt" id="btnKmz">Unduh KMZ</button></div><p class="mut" style="margin:6px 0 0;font-size:.78rem">Unduhan mengikuti filter dan memerlukan PIN petugas.</p>
     </aside>
     <aside id="detail" class="panel hidden"></aside>
     <div id="ctx" class="ctx hidden" role="menu"></div>
     <div id="pvBanner" class="hidden">Pratinjau, belum tersimpan <button id="pvBack">Kembali ke data tersimpan</button><button id="pvSave2">Simpan</button></div>
     <button id="btnLoc" class="fab" title="Lokasi saya" aria-label="Lokasi saya">◎</button>
+    <button id="fSelect" class="fab" title="Pilih banyak aset untuk diedit (PIN)">Pilih</button>
+    <div id="selbar" class="panel hidden">
+      <div class="sbh"><b id="selN">0 aset dipilih</b><small class="mut" style="margin:0">Ketuk titik untuk memilih / membatalkan</small><button class="x" id="selClose" aria-label="Tutup mode pilih">×</button></div>
+      <div class="sbr"><button class="sm" id="selFilt">Pilih semua hasil filter</button><button class="sm" id="selZoom">Perbesar ke pilihan</button><button class="sm" id="selClr">Kosongkan pilihan</button></div>
+      <div class="sbr"><select id="selF" aria-label="Kolom yang diubah"></select><input id="selV" list="dl-sel" placeholder="Nilai baru (kosong = hapus isi)" aria-label="Nilai baru"><datalist id="dl-sel"></datalist><button class="btn volt" id="selApply">Terapkan</button></div>
+    </div>
   </section>
-  <section id="tab-impor" class="hidden">
+  <section id="tab-impor" class="hidden pg">
     <div class="wrap">
       <h2>Impor titik inspeksi</h2>
-      <p class="mut">File GPX, KMZ/KML, atau xlsx/CSV (SW Maps, tagging). Data digabung dengan aset yang sudah ada; titik ganda disatukan. Tidak ada yang tersimpan sebelum Anda menekan Simpan.</p>
+      <p class="mut">File GPX, KMZ/KML, SWMZ (proyek SW Maps), atau xlsx/CSV (SW Maps, tagging). Data digabung dengan aset yang sudah ada; titik ganda disatukan. Tidak ada yang tersimpan sebelum Anda menekan Simpan.</p>
       <div id="imporLock" class="card">Masuk dengan PIN petugas untuk mengimpor. <button class="btn" id="btnPin2" style="margin-left:8px">Masuk PIN</button></div>
       <div id="imporBody" class="hidden">
         <div id="drop">
           <p>Seret file ke sini, atau</p>
           <div class="row" style="justify-content:center;margin:0"><button class="btn" id="pickFile">Pilih file</button><button class="btn alt" id="pickDir">Pilih folder</button></div>
-          <input id="inFile" type="file" multiple accept=".gpx,.xml,.kml,.kmz,.xlsx,.xls,.csv" class="hidden">
+          <input id="inFile" type="file" multiple accept=".gpx,.xml,.kml,.kmz,.xlsx,.xls,.csv,.swmz,.swm2,.swmaps" class="hidden">
           <input id="inDir" type="file" webkitdirectory class="hidden">
         </div>
         <div id="cards" style="margin-top:12px"></div>
@@ -158,6 +180,28 @@ dialog input{width:100%;padding:10px;border:1px solid var(--line);border-radius:
           <div class="row"><button class="btn volt" id="btnPrev">Pratinjau</button><button class="btn alt" id="btnClear">Kosongkan daftar</button></div>
         </div>
         <div id="prev" class="hidden"></div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-saran" class="hidden pg">
+    <div class="wrap">
+      <h2>Saran perbaikan data</h2>
+      <p class="mut">Disusun dari pola data dan garis sambungan usulan. Section dibagi di antara LBS, LBS motorized, recloser, dan FCO lateral. Periksa di peta sebelum menerapkan.</p>
+      <div id="saranLock" class="card">Masuk dengan PIN petugas untuk melihat dan menerapkan saran. <button class="btn" data-pin style="margin-left:8px">Masuk PIN</button></div>
+      <div id="saranBody" class="hidden">
+        <div class="grid"><div><label for="sPeny">Penyulang</label><select id="sPeny"></select></div><div style="align-self:end"><button class="btn alt" id="sReset">Tampilkan lagi saran yang diabaikan</button></div></div>
+        <div id="saranList" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+  <section id="tab-riwayat" class="hidden pg">
+    <div class="wrap">
+      <h2>Riwayat koreksi</h2>
+      <p class="mut">Semua perubahan manual. Koreksi aktif tetap berlaku walaupun ada impor baru. Admin dapat membatalkan, termasuk mengembalikan aset yang dihapus.</p>
+      <div id="rwLock" class="card">Masuk dengan PIN petugas untuk melihat riwayat. <button class="btn" data-pin style="margin-left:8px">Masuk PIN</button></div>
+      <div id="rwBody" class="hidden">
+        <div class="grid"><div><label for="rwQ">Cari</label><input id="rwQ" type="search" placeholder="Nama aset, kolom, nilai, petugas"></div><label class="opt" style="align-self:end"><input type="checkbox" id="rwAll"> Tampilkan yang sudah dibatalkan</label></div>
+        <div class="tw" id="rwTbl" style="margin-top:10px"></div>
       </div>
     </div>
   </section>
@@ -186,8 +230,8 @@ const API = API_URL || localStorage.getItem('apiUrl') || '';
 let CFG = {feeders:['GB.1','GB.2','GB.3','GB.4','GN.1','GN.2','GN.3','GN.4','GN.5','GST.01','GST.02','GST.03','GFK.01','GFK.02','GFK.03','GMW.1','GMW.2','GMW.3','GMW.4','GMW.6','GMW.7'], prefix:'GS,AS,HG,TH,LH,LU', pangkal:'GS 01', maxEdge:150, radius:8};
 
 /* ===== Pustaka olahan (diuji pada data GMW 06, GST 03, Rec Idogawo) ===== */
-const H=['Penyulang','Kode','Nama','Jenis Aset','Section','Layer','Latitude','Longitude','Konstruksi','Tanggal Operasi','Kapasitas','Jumlah Jurusan','Merk','Vendor','Nomor Seri','Keterangan','Waktu Titik','Sumber File'];
-const OH=['ID','Penyulang','Waktu','Latitude','Longitude','Label','Jenis Aset','Nama','Konstruksi','Layer','Keterangan','Sumber File','Petugas','Akurasi (m)','Section','Kapasitas'];
+const H=['Penyulang','Kode','Nama','Jenis Aset','Section','Layer','Latitude','Longitude','Konstruksi','Tanggal Operasi','Kapasitas','Jumlah Jurusan','Merk','Vendor','Nomor Seri','Keterangan','Waktu Titik','Sumber File','ID Aset'];
+const OH=['ID','Penyulang','Waktu','Latitude','Longitude','Label','Jenis Aset','Nama','Konstruksi','Layer','Keterangan','Sumber File','Petugas','Akurasi (m)','Section','Kapasitas','ID Aset'];
 const DH=['Penyulang','ObsA','ObsB','Keputusan','Waktu'];
 const norm=s=>String(s==null?'':s).toUpperCase().replace(/\s+/g,'');
 const hid=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)};
@@ -351,8 +395,110 @@ async function parseKmz(buf,file){
   if(!f)throw new Error('KML tidak ditemukan di '+file);
   return parseKml(await z.files[f].async('string'),file);
 }
+/* ---------- SWMZ / SWM2 (proyek SW Maps): zip berisi database SQLite .swm2 + foto ----------
+   Struktur tabel SW Maps tidak dipublikasikan, jadi tabel dikenali dari nama kolomnya:
+   tabel koordinat (lat/lon atau geometri), tabel fitur, layer, atribut, dan catatan/foto yang merujuk ke fitur. */
+const SQLJS='https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/';
+let SQLP=null;
+function loadSql(){
+  if(SQLP)return SQLP;
+  const init=()=>window.initSqlJs({locateFile:f=>SQLJS+f});
+  SQLP=window.initSqlJs?init():new Promise((ok,no)=>{const s=document.createElement('script');s.src=SQLJS+'sql-wasm.js';
+    s.onload=()=>init().then(ok,no);s.onerror=()=>{SQLP=null;no(new Error('Pustaka pembaca SWMZ gagal dimuat. Periksa koneksi internet.'))};document.head.append(s)});
+  return SQLP;
+}
+function blobPt(b){
+  if(!(b&&ArrayBuffer.isView(b))||b.length<21)return null;
+  const dv=new DataView(b.buffer,b.byteOffset,b.byteLength);let o=0;
+  if(b[0]===0x47&&b[1]===0x50){o=8+([0,32,48,48,64][(b[3]>>1)&7]||0)}                       /* GeoPackage */
+  else if(b[0]===0&&b.length>=59&&b[38]===0x7C){const le=b[1]===1;if(dv.getInt32(39,le)%1000!==1)return null;return {x:dv.getFloat64(43,le),y:dv.getFloat64(51,le)}} /* SpatiaLite */
+  if(b.length<o+21)return null;
+  const le=b[o]===1,t=dv.getUint32(o+1,le),base=t&0xffff;if(!(base===1||base%1000===1))return null;
+  const off=o+5+((t&0x20000000)?4:0);return {x:dv.getFloat64(off,le),y:dv.getFloat64(off+8,le)};          /* WKB / EWKB */
+}
+const isSqlite=u=>u&&u.length>15&&String.fromCharCode(...u.slice(0,15))==='SQLite format 3';
+async function parseSwmz(buf,file){
+  let db8=null,dbn=file;const u0=new Uint8Array(buf);
+  if(isSqlite(u0))db8=u0;
+  else{
+    let z;try{z=await JSZip.loadAsync(buf)}catch(e){throw new Error(file+' bukan file SWMZ yang valid')}
+    const names=Object.keys(z.files).filter(n=>!z.files[n].dir),pri=names.filter(n=>/\.(swm2|swmaps|sqlite|db)$/i.test(n));
+    for(const n of [...pri,...names.filter(n=>!pri.includes(n)&&!/\.(jpe?g|png|heic|webp|mp4|3gp|m4a|aac|wav|amr|pdf)$/i.test(n))]){
+      const u=await z.files[n].async('uint8array');if(isSqlite(u)){db8=u;dbn=n;break}}
+    if(!db8)throw new Error('Database proyek (.swm2) tidak ditemukan di dalam '+file);
+  }
+  const SQL=await loadSql(),db=new SQL.Database(db8);
+  try{return swmRead(db,file,dbn)}finally{db.close()}
+}
+function swmRead(db,file,dbn){
+  const q=s=>{const r=db.exec(s);return r.length?r[0]:{columns:[],values:[]}},qi=t=>'"'+String(t).replace(/"/g,'""')+'"';
+  const tabs=q("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE 'android_%'").values.map(r=>r[0]),T={};
+  tabs.forEach(t=>{T[t]={cols:q('PRAGMA table_info('+qi(t)+')').values.map(r=>String(r[1]))}});
+  const rows=t=>{if(!T[t].rows){const r=q('SELECT * FROM '+qi(t));T[t].rows=r.values.map(v=>{const o={};r.columns.forEach((c,i)=>o[c]=v[i]);return o})}return T[t].rows};
+  const col=(t,re)=>T[t].cols.find(c=>re.test(c));
+  const LAT=/^(lat|latitude|y|lintang)$/i,LON=/^(lon|lng|long|longitude|x|bujur)$/i,GEOM=/^(geom|geometry|shape|the_geom|geom_blob|wkb)$/i;
+  const REF=/^(fid|feature_?id|feat_?id|item_?id|parent_?id|feature_?uuid|record_?id|uuid)$/i;
+  const NOCOL=/(^id$|_id$|uuid|guid|path|file|uri|url|time|date|created|updated|modified|deleted|^lat|^lon|^lng|latitude|longitude|^x$|^y$|^z$|elev|elv|alt|height|ortho|accur|hacc|vacc|dop|sat|fix|geom|wkb|color|colour|style|symbol|icon|^type$|geom_?type|srid|zoom|width|order|seq|index|sync|server|user|device|status|visible|locked|mime|size)/i;
+  const okText=v=>{if(v==null||ArrayBuffer.isView(v))return '';const s=String(v).trim();
+    if(!s||s.length>300||/^-?\d+([.,]\d+)?$/.test(s)||/^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(s)||/\.(jpe?g|png|heic|webp|mp4|3gp|m4a|aac|wav|amr|pdf)$/i.test(s)||/^\d{4}-\d{2}-\d{2}/.test(s)||/[\\/]/.test(s)&&/\.\w{2,4}$/.test(s))return '';return s};
+  const tOf=v=>{if(v==null||v==='')return '';const n=+v;if(isFinite(n)&&n>0){const ms=n>1e12?n:n>1e9?n*1000:0;return ms?new Date(ms).toISOString().slice(0,19)+'Z':''}return toIso(v)};
+  /* 1. tabel koordinat: yang paling banyak memuat koordinat sah */
+  let best=null;
+  tabs.forEach(t=>{const la=col(t,LAT),lo=col(t,LON),g=col(t,GEOM);if(!(la&&lo)&&!g)return;const pts=[];
+    rows(t).forEach(r=>{let lat,lon;if(la&&lo){lat=+String(r[la]).replace(',','.');lon=+String(r[lo]).replace(',','.')}else{const p=blobPt(r[g]);if(!p)return;lat=p.y;lon=p.x}
+      if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180||(!lat&&!lon))return;pts.push({r,lat,lon})});
+    if(!best||pts.length>best.pts.length)best={t,pts}});
+  const dump=()=>tabs.map(t=>t+' ('+T[t].cols.join(', ')+')').join('; ');
+  if(!best||!best.pts.length)throw new Error('Koordinat tidak ditemukan di '+file+'. Kirim file ini ke pengembang. Tabel: '+dump());
+  const ct=best.t,ref=T[ct].cols.find(c=>REF.test(c));
+  /* 2. tabel fitur: tabel lain yang kolom id-nya cocok dengan rujukan di tabel koordinat */
+  let ft=null,fk=null;
+  if(ref){const vals=new Set(best.pts.map(p=>String(p.r[ref])));let bs=0;
+    tabs.filter(t=>t!==ct).forEach(t=>T[t].cols.filter(c=>/^(_?id|fid|uuid|feature_?id|feature_?uuid)$/i.test(c)).forEach(c=>{const m=rows(t).filter(r=>vals.has(String(r[c]))).length;if(m>bs){bs=m;ft=t;fk=c}}))}
+  const FT=new Map();if(ft)rows(ft).forEach(r=>FT.set(String(r[fk]),r));
+  /* 3. nama layer */
+  let LY=new Map(),lc=ft&&col(ft,/^(layer_?id|layer_?uuid|layer|lid)$/i);
+  if(lc)tabs.filter(t=>t!==ft&&t!==ct).forEach(t=>{const idc=col(t,/^(_?id|uuid|layer_?id|layer_?uuid)$/i),nc=col(t,/^(name|layer_?name|title|label)$/i);if(!idc||!nc)return;
+    const m=new Map(rows(t).map(r=>[String(r[idc]),String(r[nc]==null?'':r[nc])])),hit=[...FT.values()].filter(r=>m.has(String(r[lc]))).length;if(hit>(LY.hit||0)){LY=m;LY.hit=hit;LY.t=t}});
+  /* 4. nama field atribut (untuk mengenali Layer, Kapasitas, Section, Penyulang) */
+  const FN=new Map();tabs.filter(t=>/field|attr/i.test(t)).forEach(t=>{const idc=col(t,/^(_?id|uuid|field_?id|attr_?id|attribute_?id)$/i),nc=col(t,/^(field_?name|attr_?name|attribute_?name|name|label|caption)$/i);if(idc&&nc)rows(t).forEach(r=>FN.set(String(r[idc]),String(r[nc]||'')))});
+  /* 5. tabel anak: atribut, foto, catatan yang merujuk ke fitur */
+  const fids=new Set(FT.size?[...FT.keys()]:ref?best.pts.map(p=>String(p.r[ref])):[]),kids=[];
+  tabs.filter(t=>t!==ct&&t!==ft&&t!==LY.t).forEach(t=>{const c=T[t].cols.find(c=>REF.test(c)&&rows(t).some(r=>fids.has(String(r[c]))));if(!c)return;
+    kids.push({t,c,fc:col(t,/^(field_?id|attr_?id|attribute_?id|field_?uuid)$/i),vc:col(t,/^(value|val|text_?value|attr_?value|data)$/i)})});
+  const KID=new Map();kids.forEach(k=>rows(k.t).forEach(r=>{const id=String(r[k.c]);if(!fids.has(id))return;(KID.get(id)||KID.set(id,[]).get(id)).push({k,r})}));
+  /* 6. susun titik; fitur dengan lebih dari satu koordinat = garis/poligon, dilewati */
+  const per=new Map();if(ref)best.pts.forEach(p=>{const id=String(p.r[ref]);per.set(id,(per.get(id)||0)+1)});
+  const nLine=[...per.values()].filter(n=>n>1).length;
+  const AUTOID=/^(p|pt|point|titik|t|f|fid|id|wp|wpt|waypoint)\s*[-_]?\d{1,6}$/i; /* ID otomatis SW Maps (P1, P2...) bukan keterangan */
+  const texts=(r,skip)=>Object.keys(r).filter(c=>!NOCOL.test(c)&&c!==skip).map(c=>okText(r[c])).filter(t=>t&&!AUTOID.test(t));
+  const out=[];let lines=0;
+  best.pts.forEach(p=>{
+    const id=ref?String(p.r[ref]):'';if(ref&&per.get(id)>1){lines++;return}
+    const f=FT.get(id)||{},parts=[],ex={layer:'',kap:'',sec:'',praw:''};
+    if(lc&&LY.size){const ln=okText(LY.get(String(f[lc])));if(ln&&parseLabel(ln)[0].jenis!=='jtm_tiang')parts.push(ln)} /* nama layer dipakai hanya bila menyebut jenis aset, mis. 'Trafo' */
+    parts.push(...texts(f,lc),...texts(p.r,ref));
+    (KID.get(id)||[]).forEach(({k,r})=>{
+      if(k.vc){const fname=k.fc?String(FN.get(String(r[k.fc]))||''):'',v=r[k.vc]==null?'':String(r[k.vc]).trim();if(!v)return;
+        if(/layer/i.test(fname)&&/^[123]$/.test(v)){ex.layer=v;return}
+        if(/kapasitas|kva|daya/i.test(fname)){ex.kap=capNum(v);return}
+        if(/section|seksi/i.test(fname)){ex.sec=v;return}
+        if(/penyulang|feeder/i.test(fname)){ex.praw=v;return}
+        const t=okText(v);if(t)parts.push(t);return}
+      parts.push(...texts(r,k.c))});
+    const tcol=r=>Object.keys(r).find(c=>/^(time|timestamp|date|datetime|created|created_?at|time_?stamp|record_?time|start_?time|datetime_?utc)$/i.test(c)&&r[c]!=null&&r[c]!==''),c1=tcol(p.r),c2=tcol(f),tc=c1?p.r[c1]:c2?f[c2]:'';
+    const ac=Object.keys(p.r).find(c=>/accur|hacc|horiz|precision/i.test(c));
+    out.push({lat:+p.lat.toFixed(6),lon:+p.lon.toFixed(6),time:tOf(tc),name:[...new Set(parts)].join(' '),acc:ac?(+p.r[ac]||0):0,
+      layer:ex.layer,kap:ex.kap,sec:ex.sec,praw:ex.praw,peny:ex.praw?detectPeny(ex.praw,true):'',nm:'',file});
+  });
+  if(!out.length)throw new Error('Tidak ada titik (point) di '+file+(nLine?' ('+nLine+' garis/poligon dilewati)':'')+'. Tabel: '+dump());
+  const proj=tabs.filter(t=>/project|meta|info/i.test(t)).flatMap(t=>rows(t).flatMap(r=>texts(r))).join(' ');
+  out.note=file+': database '+dbn+', titik dari tabel '+ct+' ('+out.length+')'+(ft?', fitur '+ft:'')+(LY.size?', layer '+LY.t:'')+(kids.length?', data terkait: '+kids.map(k=>k.t).join(', '):'')+(nLine?'. '+nLine+' garis/poligon dilewati':'')+'. ';
+  out.fnote=proj;return out;
+}
 async function readPts(f){
   const e=f.name.split('.').pop().toLowerCase();
+  if(e==='swmz'||e==='swm2'||e==='swmaps')return parseSwmz(await rd(f),f.name);
   if(e==='kmz')return parseKmz(await rd(f),f.name);
   if(e==='kml')return parseKml(await rd(f,true),f.name);
   if(e==='xlsx'||e==='xls'||e==='csv')return parseSheet4(await rd(f),f.name);
@@ -415,21 +561,32 @@ function rebuild(peny){
     let jF=sp.length?sp[sp.length-1].jenis:'jtm_tiang';if(jF==='jtm_lbs'&&sp.some(o=>o.jenis==='jtm_lbsm'))jF='jtm_lbsm';
     const r={};H.forEach(h=>r[h]='');
     Object.assign(r,{Penyulang:peny,'Jenis Aset':jF,Nama:nmF,Latitude:L.lat,Longitude:L.lon,Konstruksi:lastv('kons'),Layer:(l=>/^[123]$/.test(l)?+l:l)(lastv('layer')),Section:lastv('sec'),Kapasitas:(k=>k===''?'':+k)(lastv('kap')),'Waktu Titik':L.time,'Sumber File':L.file,Keterangan:L.file==='master'?L.label:[L.ket,'label: '+L.label,L.time?'titik '+String(L.time).slice(0,10):'',ms.length>1?ms.length+' observasi':''].filter(Boolean).join(' | ')});
-    rowsNew.push(r);
+    r.__ms=ms;rowsNew.push(r);
   });
   const old=master.filter(r=>norm(r.Penyulang)===norm(peny)),used=new Set(),MAN=['Kode','Section','Tanggal Operasi','Kapasitas','Jumlah Jurusan','Merk','Vendor','Nomor Seri'];
+  /* ID Aset: diwarisi dari observasi anggota (suara terbanyak), lalu dari baris lama yang cocok, lalu ID baru */
+  const byId=new Map(old.filter(o=>o['ID Aset']).map(o=>[String(o['ID Aset']),o])),claimed=new Set();
+  rowsNew.map(r=>{const v={};r.__ms.forEach(o=>{if(o.aid)v[o.aid]=(v[o.aid]||0)+1});return [r,Object.entries(v).sort((a,b)=>b[1]-a[1])]})
+    .sort((a,b)=>((b[1][0]||[0,0])[1])-((a[1][0]||[0,0])[1]))
+    .forEach(([r,vs])=>{for(const [id] of vs){if(!claimed.has(id)){claimed.add(id);r['ID Aset']=id;break}}});
   rowsNew.forEach(r=>{
-    let best=null,bd=1e9;
-    old.forEach(o=>{
+    let best=r['ID Aset']?byId.get(String(r['ID Aset']))||null:null,bd=best?0:1e9;
+    if(best&&used.has(best)){best=null;bd=1e9}
+    if(!best)old.forEach(o=>{
       if(used.has(o))return;
       let d=1e9;
       if(r.Nama&&o.Nama&&norm(o.Nama)===norm(r.Nama)&&r['Jenis Aset']!=='jtm_tiang')d=0;
       else if(!r.Nama||r['Jenis Aset']==='jtm_tiang'){const x=dist([+o.Latitude,+o.Longitude],[r.Latitude,r.Longitude]);if(x<=8&&(o['Jenis Aset']==='jtm_tiang')===(r['Jenis Aset']==='jtm_tiang'))d=x}
       if(d<bd){bd=d;best=o}
     });
-    if(best){used.add(best);MAN.forEach(k=>{if(best[k]!==''&&best[k]!=null)r[k]=best[k]})}
+    if(best){used.add(best);MAN.forEach(k=>{if(best[k]!==''&&best[k]!=null)r[k]=best[k]});
+      const bid=String(best['ID Aset']||'');if(!r['ID Aset']&&bid&&!claimed.has(bid)){r['ID Aset']=bid;claimed.add(bid)}}
   });
   const keep=old.filter(o=>!used.has(o)&&(!o['Sumber File']||o['Sumber File']==='master')).map(o=>({...o}));
+  const allIds=new Set([...master.map(r=>String(r['ID Aset']||'')),...claimed]);
+  const newId=seed=>{let id='A'+hid(seed),k=0;while(allIds.has(id))id='A'+hid(seed+'#'+(++k));allIds.add(id);return id};
+  rowsNew.forEach(r=>{if(!r['ID Aset'])r['ID Aset']=newId(peny+'|'+r.__ms[0].id);r.__ms.forEach(o=>o.aid=r['ID Aset']);delete r.__ms});
+  keep.forEach(o=>{if(!o['ID Aset'])o['ID Aset']=newId(peny+'|'+o.Latitude+','+o.Longitude)});
   out={rows:[...master.filter(r=>norm(r.Penyulang)!==norm(peny)),...rowsNew,...keep],log:[],peny};
 }
 function rebuildMany(list){
@@ -443,7 +600,7 @@ function boot(p){
   if(S.obs.some(o=>o.peny===p))return;
   master.filter(r=>norm(r.Penyulang)===norm(p)&&isFinite(parseFloat(r.Latitude))&&isFinite(parseFloat(r.Longitude))).forEach((r,i)=>{
     const j=r['Jenis Aset']||'',sp=j&&j!=='jtm_tiang';
-    S.obs.push({id:'M'+hid(p+'|'+i+'|'+r.Latitude+'|'+r.Longitude),peny:p,time:String(r['Waktu Titik']||''),lat:parseFloat(r.Latitude),lon:parseFloat(r.Longitude),label:String(r.Keterangan||''),jenis:j,nama:sp?String(r.Nama||''):'',kons:r.Konstruksi||'',layer:String(r.Layer||''),ket:'',file:'master',petugas:'',acc:0});
+    S.obs.push({id:'M'+hid(p+'|'+i+'|'+r.Latitude+'|'+r.Longitude),peny:p,time:String(r['Waktu Titik']||''),lat:parseFloat(r.Latitude),lon:parseFloat(r.Longitude),label:String(r.Keterangan||''),jenis:j,nama:sp?String(r.Nama||''):'',kons:r.Konstruksi||'',layer:String(r.Layer||''),ket:'',file:'master',petugas:'',acc:0,aid:String(r['ID Aset']||'')});
   });
 }
 function numbering(pp){
@@ -496,9 +653,9 @@ let PIN=localStorage.getItem('pin')||'', ROLE=localStorage.getItem('role')||'';
 async function apiGet(p){if(!API)throw new Error('URL Apps Script belum diisi');const r=await fetch(API+'?'+new URLSearchParams(p));const j=await r.json();if(!j.ok)throw new Error(j.error||'Gagal memuat');return j}
 async function apiPost(b){if(!API)throw new Error('URL Apps Script belum diisi');const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)});const j=await r.json();if(!j.ok){const e=new Error(j.error||'Gagal menyimpan');e.conflict=!!j.conflict;throw e}return j}
 const toRows=(hdr,rows)=>(rows||[]).map(r=>{const o={};H.forEach(h=>o[h]='');(hdr||[]).forEach((h,i)=>{h=String(h).trim();if(H.includes(h))o[h]=r[i]==null?'':r[i]});return o});
-const obsFrom=(h,rows)=>(rows||[]).map(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]);return {id:String(o.ID),peny:String(o.Penyulang),time:String(o.Waktu||''),lat:parseFloat(o.Latitude),lon:parseFloat(o.Longitude),label:String(o.Label||''),jenis:o['Jenis Aset']||'',nama:String(o.Nama||''),kons:o.Konstruksi||'',layer:String(o.Layer==null?'':o.Layer),ket:o.Keterangan||'',file:o['Sumber File']||'',petugas:o.Petugas||'',acc:parseFloat(o['Akurasi (m)'])||0,sec:String(o.Section||''),kap:String(o.Kapasitas||'')}});
+const obsFrom=(h,rows)=>(rows||[]).map(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]);return {aid:String(o['ID Aset']||''),id:String(o.ID),peny:String(o.Penyulang),time:String(o.Waktu||''),lat:parseFloat(o.Latitude),lon:parseFloat(o.Longitude),label:String(o.Label||''),jenis:o['Jenis Aset']||'',nama:String(o.Nama||''),kons:o.Konstruksi||'',layer:String(o.Layer==null?'':o.Layer),ket:o.Keterangan||'',file:o['Sumber File']||'',petugas:o.Petugas||'',acc:parseFloat(o['Akurasi (m)'])||0,sec:String(o.Section||''),kap:String(o.Kapasitas||'')}});
 const decFrom=(h,rows)=>(rows||[]).map(r=>{const o={};h.forEach((k,i)=>o[k]=r[i]);return {peny:String(o.Penyulang),a:String(o.ObsA),b:String(o.ObsB),k:String(o.Keputusan)}});
-function useSnapshot(j){DATA={rev:j.rev,rows:toRows(j.header,j.rows)};if(j.settings)CFG=Object.assign({},CFG,j.settings)}
+function useSnapshot(j){DATA={rev:j.rev,rows:toRows(j.header,j.rows),kor:korFrom(j.korHeader,j.kor)};if(j.settings)CFG=Object.assign({},CFG,j.settings)}
 
 async function load(fit){
   if(!API){$('setupDlg').showModal();return}
@@ -543,7 +700,7 @@ function render(fit){
     m.on('click',e=>{L.DomEvent.stop(e);onPick(r)});
     m.on('contextmenu',e=>{L.DomEvent.stop(e);if(e.originalEvent)e.originalEvent.preventDefault();showCtx(r,e)});
     m.addTo(LG)});
-  drawLines(v);drawLabels();
+  drawLines(v);drawLabels();drawSel();
   if(fit&&v.length)map.fitBounds(L.latLngBounds(v.map(r=>[+r.Latitude,+r.Longitude])),{padding:[40,40],maxZoom:18});
 }
 function mst(rows){
@@ -552,7 +709,7 @@ function mst(rows){
   const ky=111320,kx=ky*Math.cos(+root.Latitude*Math.PI/180),N=rows.map(r=>({r,x:+r.Longitude*kx,y:+r.Latitude*ky})),R0=N.find(n=>n.r===root),best=new Map(),E=[];
   N.forEach(n=>{if(n!==R0)best.set(n,[Math.hypot(n.x-R0.x,n.y-R0.y),R0])});
   while(best.size){let k=null,bv=1e18;best.forEach((v,n)=>{if(v[0]<bv){bv=v[0];k=n}});const p=best.get(k)[1];best.delete(k);if(bv>CFG.maxEdge)break;E.push([p.r,k.r]);best.forEach((v,n)=>{const d=Math.hypot(n.x-k.x,n.y-k.y);if(d<v[0])best.set(n,[d,k])})}
-  return E}
+  E.root=root;return E}
 function drawLines(v){LN.clearLayers();if(!$('fLine').checked)return;const by={};v.forEach(r=>(by[r.Penyulang]=by[r.Penyulang]||[]).push(r));
   Object.values(by).forEach(rs=>{if(rs.length>4000)return;mst(rs).forEach(([a,b])=>L.polyline([[+a.Latitude,+a.Longitude],[+b.Latitude,+b.Longitude]],{color:'#f5c400',weight:2,opacity:.85,interactive:false}).addTo(LN))})}
 function drawLabels(){LBL.clearLayers();if(!$('fNum').checked||map.getZoom()<17)return;const b=map.getBounds();let n=0;
@@ -566,20 +723,25 @@ const ll6=r=>(+r.Latitude).toFixed(6)+','+(+r.Longitude).toFixed(6);
 const gmaps=r=>'https://www.google.com/maps/search/?api=1&query='+ll6(r);
 let MEAS=null,MEASL=null;
 function onPick(r){
+  if(PATHA){const a=PATHA;PATHA=null;const pr=pathRows(a,r);if(!pr)return toast('Jalur tidak ditemukan. Kedua titik harus di penyulang yang sama dan terhubung garis sambungan.',true);
+    pr.forEach(x=>SEL.add(String(x['ID Aset'])));SELMODE=true;drawSel();return toast(pr.length+' aset di jalur dipilih')}
+  if(SELMODE){const id=String(r['ID Aset']);SEL.has(id)?SEL.delete(id):SEL.add(id);drawSel();return}
   if(MEAS&&MEAS!==r){const d=dist([+MEAS.Latitude,+MEAS.Longitude],[+r.Latitude,+r.Longitude]);if(MEASL)map.removeLayer(MEASL);
     MEASL=L.polyline([[+MEAS.Latitude,+MEAS.Longitude],[+r.Latitude,+r.Longitude]],{color:'#fff',weight:2,dashArray:'6 6'}).addTo(map);
     toast('Jarak garis lurus: '+(d>=1000?(d/1000).toFixed(2)+' km':d.toFixed(1)+' m'));MEAS=null;return}
   showDetail(r)}
 function showDetail(r){
-  const d=$('detail'),j=r['Jenis Aset']||'',f=H.filter(h=>r[h]!==''&&r[h]!=null&&h!=='Nama');
-  d.innerHTML='<div class="dh"><span class="dot" style="background:'+jc(j)+'"></span><div><b>'+esc(r.Nama||jn(j))+'</b><small>'+esc(jn(j))+', '+esc(r.Penyulang)+'</small></div><button class="x" aria-label="Tutup detail">×</button></div>'+
-    '<table class="kv">'+f.map(h=>'<tr><th>'+esc(h)+'</th><td>'+esc(r[h])+'</td></tr>').join('')+'</table>'+
-    '<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+gmaps(r)+'" style="text-decoration:none">Buka di Google Maps</a><button class="btn alt" data-a="nav">Navigasi</button><button class="btn alt" data-a="more">Menu lain</button></div>';
-  d.classList.remove('hidden');d.querySelector('.x').onclick=()=>d.classList.add('hidden');
-  d.querySelector('[data-a="nav"]').onclick=()=>act('nav',r);
+  const d=$('detail'),j=r['Jenis Aset']||'',id=String(r['ID Aset']||''),kk=korFor(id),ak=new Set(kk.filter(k=>k.Status==='aktif').map(k=>k.Kolom)),f=H.filter(h=>r[h]!==''&&r[h]!=null&&h!=='Nama');
+  let h='<div class="dh"><span class="dot" style="background:'+jc(j)+'"></span><div><b>'+esc(r.Nama||jn(j))+(ak.has('Nama')?' <span class="kb">dikoreksi</span>':'')+'</b><small>'+esc(jn(j))+', '+esc(r.Penyulang)+'</small></div><button class="x" aria-label="Tutup detail">×</button></div>'+
+    '<table class="kv">'+f.map(c=>'<tr><th>'+esc(c)+'</th><td>'+esc(r[c])+(ak.has(c)?' <span class="kb" title="Diubah manual; impor berikutnya tidak menimpanya">dikoreksi</span>':'')+'</td></tr>').join('')+'</table>'+
+    '<div class="row"><a class="btn" target="_blank" rel="noopener" href="'+gmaps(r)+'" style="text-decoration:none">Buka di Google Maps</a><button class="btn alt" data-a="edit">Edit</button><button class="btn alt" data-a="more">Menu lain</button></div>';
+  if(kk.length)h+='<details class="hist"><summary>Riwayat koreksi ('+kk.length+')</summary>'+kk.map(k=>'<div class="hi'+(k.Status==='aktif'?'':' off')+'"><b>'+esc(k.Kolom)+'</b>: '+esc(k.Kolom==='Dihapus'?'dihapus':(k['Nilai Lama']||'(kosong)')+' → '+(k['Nilai Baru']||'(kosong)'))+'<small>'+esc(fmtT(k.Waktu))+(k.Petugas?', '+esc(k.Petugas):'')+(k.Status==='aktif'?'':', dibatalkan')+'</small>'+(ROLE==='admin'&&k.Status==='aktif'?'<button class="sm" data-k="'+esc(k['ID Koreksi'])+'">Batalkan</button>':'')+'</div>').join('')+'</details>';
+  d.innerHTML=h;d.classList.remove('hidden');d.querySelector('.x').onclick=()=>d.classList.add('hidden');
+  d.querySelector('[data-a="edit"]').onclick=()=>act('edit',r);
   d.querySelector('[data-a="more"]').onclick=()=>{const p=map.latLngToContainerPoint([+r.Latitude,+r.Longitude]);showCtx(r,{containerPoint:p})};
+  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>batalKoreksi(b.dataset.k));
 }
-const ACTS=[['gmaps','Buka di Google Maps'],['nav','Navigasi ke titik ini'],['sv','Street View di lokasi ini'],['copy','Salin koordinat'],['name','Salin nama aset'],['wa','Bagikan ke WhatsApp'],['measure','Ukur jarak dari titik ini'],['detail','Lihat detail']];
+const ACTS=[['gmaps','Buka di Google Maps'],['nav','Navigasi ke titik ini'],['sv','Street View di lokasi ini'],['copy','Salin koordinat'],['name','Salin nama aset'],['wa','Bagikan ke WhatsApp'],['measure','Ukur jarak dari titik ini'],['detail','Lihat detail'],['edit','Edit aset (PIN)'],['pathA','Pilih jalur dari titik ini… (PIN)'],['hilir','Pilih dari titik ini ke hilir (PIN)']];
 function showCtx(r,e){
   const c=$('ctx');c.innerHTML='<div class="ch"></div>'+ACTS.map(a=>'<button role="menuitem" data-a="'+a[0]+'">'+a[1]+'</button>').join('');
   c.querySelector('.ch').textContent=(r.Nama||jn(r['Jenis Aset']))+', '+r.Penyulang;
@@ -598,6 +760,10 @@ function act(a,r){
   else if(a==='wa')o('https://wa.me/?text='+encodeURIComponent((r.Nama||jn(r['Jenis Aset']))+' ('+jn(r['Jenis Aset'])+', '+r.Penyulang+')\n'+gmaps(r)));
   else if(a==='measure'){MEAS=r;toast('Pilih titik kedua untuk mengukur jarak')}
   else if(a==='detail')showDetail(r);
+  else if(a==='edit')requirePin(()=>{if(VIEW)return toast('Tutup pratinjau impor dulu',true);editForm(r)});
+  else if(a==='pathA')requirePin(()=>{if(VIEW)return toast('Tutup pratinjau impor dulu',true);PATHA=r;toast('Ketuk titik tujuan untuk memilih semua aset di jalurnya')});
+  else if(a==='hilir')requirePin(()=>{if(VIEW)return toast('Tutup pratinjau impor dulu',true);const t=treeOf(r.Penyulang);if(!t.par.has(r))return toast('Titik ini tidak terhubung garis sambungan',true);
+    const q=[r];let n=0;while(q.length){const x=q.shift();SEL.add(String(x['ID Aset']));n++;q.push(...t.kids(x))}SELMODE=true;drawSel();toast(n+' aset dari titik ini sampai ujung dipilih')});
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('ctx').classList.add('hidden');$('detail').classList.add('hidden')}});
 
@@ -624,28 +790,49 @@ $('fOpen').onclick=()=>{$('filter').classList.remove('hidden');$('fOpen').classL
 if(window.innerWidth<=700)$('fClose').click();
 
 /* unduh xlsx (sesuai filter), baris atas dibekukan */
-$('btnXlsx').onclick=async()=>{
-  const v=visible();if(!v.length)return toast('Tidak ada aset pada filter ini',true);
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...v.map(r=>H.map(h=>r[h]))]),'Aset');
+/* simpan workbook dengan baris judul dibekukan di setiap sheet */
+async function saveWb(wb,name){
   const z=await JSZip.loadAsync(XLSX.write(wb,{type:'array',bookType:'xlsx'}));
   for(const n of Object.keys(z.files))if(n.startsWith('xl/worksheets/sheet')&&n.endsWith('.xml')){const x=await z.files[n].async('string');z.file(n,x.replace('<sheetView workbookViewId="0"/>','<sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView>'))}
-  const a=document.createElement('a'),d=new Date(),p2=x=>String(x).padStart(2,'0');a.href=URL.createObjectURL(await z.generateAsync({type:'blob',compression:'DEFLATE'}));
-  a.download='aset_jtm_'+d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(await z.generateAsync({type:'blob',compression:'DEFLATE'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const ymdNow=()=>{const d=new Date(),p2=x=>String(x).padStart(2,'0');return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())};
+const natCmp=(a,b)=>String(a).localeCompare(String(b),'id',{numeric:true,sensitivity:'base'});
+const sortAset=rs=>rs.slice().sort((a,b)=>natCmp(a.Penyulang,b.Penyulang)||natCmp(a.Nama,b.Nama));
+async function dlXlsx(){
+  const v=visible();if(!v.length)return toast('Tidak ada aset pada filter ini',true);
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...sortAset(v).map(r=>H.map(h=>r[h]))]),'Aset');
+  await saveWb(wb,'aset_jtm_'+ymdNow()+'.xlsx')}
+/* versi 2: satu sheet per jenis aset. Urutan: PENYULANG, RECLOSER, LBS, FCO, TRAFO, TIANG, lalu jenis lain otomatis */
+const SHEET_BASE=['PENYULANG','RECLOSER','LBS','FCO','TRAFO','TIANG'];
+const sheetOf=j=>({jtm_recloser:'RECLOSER',jtm_lbs:'LBS',jtm_lbsm:'LBS',jtm_fco_jar:'FCO',jtm_trafo:'TRAFO',jtm_tiang:'TIANG'})[j]||(j?jn(j).toUpperCase():'TANPA JENIS').replace(/[\\/?*\[\]:]/g,' ').slice(0,31);
+async function dlXlsxJenis(){
+  const v=visible();if(!v.length)return toast('Tidak ada aset pada filter ini',true);
+  const by={};v.forEach(r=>(by[sheetOf(r['Jenis Aset']||'')]=by[sheetOf(r['Jenis Aset']||'')]||[]).push(r));
+  /* sheet PENYULANG: satu baris per penyulang, koordinat titik pangkal (yang juga dipakai untuk penomoran tiang) */
+  by.PENYULANG=[...new Set(v.map(r=>String(r.Penyulang)).filter(Boolean))].sort(natCmp).map(p=>{const t=treeOf(p),rt=t.root,n=v.filter(r=>String(r.Penyulang)===p).length,o={};H.forEach(h=>o[h]='');
+    return Object.assign(o,{Penyulang:p,Nama:p,Latitude:rt?+rt.Latitude:'',Longitude:rt?+rt.Longitude:'',Keterangan:(rt?'Titik pangkal: '+(rt.Nama||jn(rt['Jenis Aset']))+'. ':'')+n+' aset pada unduhan ini'})});
+  const names=[...SHEET_BASE.filter(n=>by[n]&&by[n].length),...Object.keys(by).filter(n=>!SHEET_BASE.includes(n)).sort(natCmp)];
+  const wb=XLSX.utils.book_new();names.forEach(n=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([H,...(n==='PENYULANG'?by[n]:sortAset(by[n])).map(r=>H.map(h=>r[h]))]),n));
+  await saveWb(wb,'aset_jtm_per_jenis_'+ymdNow()+'.xlsx');toast(v.length+' aset diunduh dalam '+names.length+' sheet')}
+$('btnXlsx').onclick=()=>requirePin(dlXlsx);$('btnXlsx2').onclick=()=>requirePin(dlXlsxJenis);$('btnKmz').onclick=()=>requirePin(dlKmz);
 
 /* ---------- TAB & PIN ---------- */
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));
-  $('tab-peta').classList.toggle('hidden',b.dataset.tab!=='peta');$('tab-impor').classList.toggle('hidden',b.dataset.tab!=='impor');
-  if(b.dataset.tab==='peta')setTimeout(()=>map.invalidateSize(),60)});
+  document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('hidden',x.id!=='tab-'+b.dataset.tab));
+  if(b.dataset.tab==='peta')setTimeout(()=>map.invalidateSize(),60);
+  if(b.dataset.tab==='saran')renderSaran();if(b.dataset.tab==='riwayat')renderRiwayat()});
 const toMap=()=>document.querySelector('[data-tab="peta"]').click();
 function setRole(){$('who').textContent=ROLE==='admin'?'Admin':ROLE==='petugas'?'Petugas':'';$('btnPin').textContent=ROLE?'Keluar':'Masuk PIN';
-  $('imporLock').classList.toggle('hidden',!!ROLE);$('imporBody').classList.toggle('hidden',!ROLE)}
+  ['impor','saran','rw'].forEach(k=>{$(k+'Lock').classList.toggle('hidden',!!ROLE);$(k+'Body').classList.toggle('hidden',!ROLE)});
+  if(!ROLE){SELMODE=false;SEL.clear();PATHA=null;drawSel()}
+  const tb=document.querySelector('[data-tab].on');if(tb&&tb.dataset.tab==='saran')renderSaran();if(tb&&tb.dataset.tab==='riwayat')renderRiwayat()}
 function openPin(){$('pinErr').textContent='';$('pinDlg').showModal();$('pinIn').focus()}
 $('btnPin').onclick=()=>{if(ROLE){PIN=ROLE='';localStorage.removeItem('pin');localStorage.removeItem('role');setRole();toast('Anda sudah keluar');return}openPin()};
-$('btnPin2').onclick=openPin;$('pinCancel').onclick=()=>$('pinDlg').close();
+$('btnPin2').onclick=openPin;document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=openPin);$('pinCancel').onclick=()=>{AFTERPIN=null;$('pinDlg').close()};
 $('pinIn').onkeydown=e=>{if(e.key==='Enter')$('pinOk').click()};
 $('pinOk').onclick=async()=>{const p=$('pinIn').value.trim();if(!p)return;$('pinOk').disabled=true;
-  try{const j=await apiPost({action:'auth',pin:p});PIN=p;ROLE=j.role;localStorage.setItem('pin',p);localStorage.setItem('role',ROLE);$('pinDlg').close();$('pinIn').value='';setRole();toast('Masuk sebagai '+(ROLE==='admin'?'admin':'petugas'))}
+  try{const j=await apiPost({action:'auth',pin:p});PIN=p;ROLE=j.role;localStorage.setItem('pin',p);localStorage.setItem('role',ROLE);$('pinDlg').close();$('pinIn').value='';setRole();toast('Masuk sebagai '+(ROLE==='admin'?'admin':'petugas'));if(AFTERPIN){const f=AFTERPIN;AFTERPIN=null;f()}}
   catch(e){$('pinErr').textContent=e.message}finally{$('pinOk').disabled=false}};
 $('apiOk').onclick=()=>{const u=$('apiIn').value.trim();if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u))return toast('URL harus berupa URL Web App Apps Script yang berakhiran /exec',true);localStorage.setItem('apiUrl',u);location.reload()};
 
@@ -659,8 +846,8 @@ $('inFile').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};$('inD
 $('btnClear').onclick=()=>{FILES=[];renderFiles();clearPreview()};
 $('petugas').value=localStorage.getItem('petugas')||'';
 async function addFiles(list){
-  const ok=list.filter(f=>/\.(gpx|xml|kml|kmz|xlsx|xls|csv)$/i.test(f.name));
-  if(list.length&&!ok.length)return toast('Tidak ada file GPX, KMZ/KML, atau xlsx/CSV yang dipilih',true);
+  const ok=list.filter(f=>/\.(gpx|xml|kml|kmz|xlsx|xls|csv|swmz|swm2|swmaps)$/i.test(f.name));
+  if(list.length&&!ok.length)return toast('Tidak ada file GPX, KMZ/KML, SWMZ, atau xlsx/CSV yang dipilih',true);
   for(const f of ok){
     const key=f.name+'|'+f.size;if(FILES.some(x=>x.key===key))continue;
     const e={key,name:f.name,size:f.size,pts:[],peny:'',src:'',warn:[],err:'',unk:[],loading:true};FILES.push(e);renderFiles();
@@ -697,7 +884,7 @@ function renderFiles(){
 }
 function clearPreview(){PREV=null;$('prev').classList.add('hidden');if(VIEW){VIEW=null;$('pvBanner').classList.add('hidden');buildFilters();render()}}
 
-function recompute(){rebuildMany(S.sel);S.sel.forEach(p=>numbering(p))}
+function recompute(){rebuildMany(S.sel);S.sel.forEach(p=>numbering(p));applyKoreksi()}
 async function preview(){
   if(!FILES.length)return;
   if(FILES.some(f=>f.loading))return toast('Tunggu, file masih dibaca',true);
@@ -738,6 +925,7 @@ function showPreview(){
   S.sel.forEach(p=>{const a=cnt(DATA.rows,p),b=cnt(out.rows,p),js=[...new Set([...Object.keys(a),...Object.keys(b)])].sort((x,y)=>jn(x).localeCompare(jn(y)));
     js.forEach((j,i)=>{const x=a[j]||0,y=b[j]||0;h+='<tr><td>'+(i?'':esc(p))+'</td><td><span class="dot" style="background:'+jc(j)+'"></span>'+esc(jn(j))+'</td><td class="n">'+x+'</td><td class="n '+(y>x?'up':y<x?'dn':'')+'">'+y+'</td></tr>'})});
   h+='</table></div><div class="row"><button class="btn alt" id="pvMap">Lihat pratinjau di peta</button><button class="btn volt" id="pvSave">Simpan ke spreadsheet</button></div></div>';
+  if(S.konflik&&S.konflik.length)h+='<div class="card"><h3 style="margin-top:0">Koreksi manual dipertahankan ('+S.konflik.length+')</h3><p class="mut">Data lapangan baru berbeda dengan koreksi yang pernah dibuat. Koreksi tetap dipakai; ubah lewat Edit bila data lapangan yang benar.</p><div class="tw"><table class="t"><tr><th>Aset</th><th>Kolom</th><th>Koreksi</th><th>Data lapangan baru</th></tr>'+S.konflik.slice(0,200).map(x=>'<tr><td>'+esc(x.r.Nama||jn(x.r['Jenis Aset']))+'</td><td>'+esc(x.k.Kolom)+'</td><td>'+esc(x.k['Nilai Baru'])+'</td><td>'+esc(x.cur)+'</td></tr>').join('')+'</table></div></div>';
   h+='<div class="card"><h3 style="margin-top:0">Perlu ditinjau ('+S.review.length+')</h3><p class="mut">Titik yang berdekatan tetapi meragukan. Keputusan Anda disimpan dan dipakai pada impor berikutnya.</p><div class="tw" id="revBox"></div></div>';
   box.innerHTML=h;
   if(S.review.length){const tb=document.createElement('table');tb.className='t';tb.innerHTML='<tr><th>Tindakan</th><th>Jarak</th><th>Titik A</th><th>Titik B</th><th>Alasan</th></tr>';
@@ -755,16 +943,257 @@ $('pvBack').onclick=()=>{VIEW=null;$('pvBanner').classList.add('hidden');buildFi
 $('pvSave2').onclick=()=>save();
 async function save(){
   if(!PREV||!out)return;if(!ROLE)return toast('Masuk dengan PIN petugas dulu',true);
-  const L2=S.sel,b=$('pvSave');if(b){b.disabled=true;b.textContent='Menyimpan…'}
+  const L2=S.sel,LA=[...new Set([...S.sel,...(S.moved||[])])],b=$('pvSave');if(b){b.disabled=true;b.textContent='Menyimpan…'}
   try{
-    const j=await apiPost({action:'save',pin:PIN,rev:DATA.rev,peny:L2,
-      obs:S.obs.filter(o=>L2.includes(o.peny)).map(o=>[o.id,o.peny,o.time,o.lat,o.lon,o.label,o.jenis,o.nama,o.kons,o.layer,o.ket,o.file,o.petugas,o.acc||'',o.sec||'',o.kap||'']),
-      dec:S.dec.filter(d=>L2.includes(d.peny)).map(d=>[d.peny,d.a,d.b,d.k,new Date().toISOString().slice(0,19).replace('T',' ')]),
-      aset:out.rows.filter(r=>L2.includes(String(r.Penyulang))).map(r=>H.map(h=>r[h]==null?'':r[h])),
+    const j=await apiPost({action:'save',pin:PIN,rev:DATA.rev,peny:L2,penyAset:LA,
+      obs:{header:OH,rows:S.obs.filter(o=>L2.includes(o.peny)).map(o=>[o.id,o.peny,o.time,o.lat,o.lon,o.label,o.jenis,o.nama,o.kons,o.layer,o.ket,o.file,o.petugas,o.acc||'',o.sec||'',o.kap||'',o.aid||''])},
+      dec:{header:DH,rows:S.dec.filter(d=>L2.includes(d.peny)).map(d=>[d.peny,d.a,d.b,d.k,new Date().toISOString().slice(0,19).replace('T',' ')])},
+      aset:{header:H,rows:out.rows.filter(r=>LA.includes(String(r.Penyulang))).map(r=>H.map(h=>r[h]==null?'':r[h]))},
       impor:PREV.imp.map(x=>[...x,hid(x.join('|'))])});
     toast('Tersimpan. Data versi '+j.rev+'.');FILES=[];renderFiles();PREV=null;$('prev').classList.add('hidden');await load(false)
   }catch(e){toast((e.conflict?'':'Gagal menyimpan: ')+e.message,true)}
   finally{if(b){b.disabled=false;b.textContent='Simpan ke spreadsheet'}}
+}
+
+/* ================= KOREKSI MANUAL ================= */
+const NUMC=['Latitude','Longitude','Kapasitas','Layer'];
+const EDIT_F=['Nama','Jenis Aset','Penyulang','Section','Konstruksi','Layer','Kapasitas','Keterangan','Kode','Tanggal Operasi','Jumlah Jurusan','Merk','Vendor','Nomor Seri','Latitude','Longitude'];
+const BULK_F=['Section','Konstruksi','Layer','Jenis Aset','Penyulang','Kapasitas','Keterangan','Kode','Tanggal Operasi','Jumlah Jurusan','Merk','Vendor'];
+function korFrom(h,rows){return (rows||[]).map(r=>{const o={};(h||[]).forEach((k,i)=>o[k]=r[i]==null?'':r[i]);return o})}
+const korAktif=()=>(DATA.kor||[]).filter(k=>String(k.Status)==='aktif').sort((a,b)=>String(a.Waktu)<String(b.Waktu)?-1:1);
+const korFor=id=>(DATA.kor||[]).filter(k=>String(k['ID Aset'])===String(id)).sort((a,b)=>String(b.Waktu)<String(a.Waktu)?-1:1);
+const numv=(k,v)=>NUMC.includes(k)&&v!==''&&isFinite(+v)?+v:v;
+const fmtT=t=>{const d=new Date(t);return isNaN(d)?String(t):d.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})};
+let AFTERPIN=null;
+function requirePin(fn,admin){
+  if(ROLE){if(admin&&ROLE!=='admin')return toast('Fungsi ini khusus admin',true);return fn()}
+  AFTERPIN=()=>{if(admin&&ROLE!=='admin')return toast('Fungsi ini khusus admin',true);fn()};openPin()}
+
+/* Dipanggil setelah impor dibangun ulang: koreksi aktif menimpa hasil observasi, aset dihapus disingkirkan. */
+function applyKoreksi(){
+  const ps=new Set(S.sel),rows=out.rows.filter(r=>ps.has(String(r.Penyulang))),rs=new Set(rows),byId=new Map(rows.map(r=>[String(r['ID Aset']),r])),del=new Set(),moved=new Set();
+  S.konflik=[];
+  korAktif().forEach(k=>{const r=byId.get(String(k['ID Aset']));if(!r)return;
+    if(k.Kolom==='Dihapus'){del.add(r);return}
+    const cur=String(r[k.Kolom]==null?'':r[k.Kolom]);
+    if(cur!==String(k['Nilai Baru'])&&cur!==String(k['Nilai Lama'])&&String(r['Waktu Titik']||'')>String(k.Waktu))S.konflik.push({r,k,cur});
+    r[k.Kolom]=numv(k.Kolom,k['Nilai Baru']);if(k.Kolom==='Penyulang')moved.add(String(k['Nilai Baru']))});
+  const ids=new Set(rows.map(r=>String(r['ID Aset'])));
+  out.rows=out.rows.filter(r=>!del.has(r)&&(rs.has(r)||!ids.has(String(r['ID Aset']))));
+  S.moved=[...moved].filter(p=>!ps.has(p));
+}
+async function kirimKoreksi(items){
+  if(!items.length)return 0;
+  try{
+    const j=await apiPost({action:'koreksi',pin:PIN,petugas:($('petugas').value.trim()||localStorage.getItem('petugas')||ROLE),items});
+    const kr=korFrom(j.korHeader,j.kor);DATA.kor=(DATA.kor||[]).concat(kr);DATA.rev=j.rev;
+    kr.forEach(k=>{const i=DATA.rows.findIndex(x=>String(x['ID Aset'])===String(k['ID Aset']));if(i<0)return;
+      if(k.Kolom==='Dihapus'){SEL.delete(String(k['ID Aset']));DATA.rows.splice(i,1)}else DATA.rows[i][k.Kolom]=numv(k.Kolom,k['Nilai Baru'])});
+    if(j.missing&&j.missing.length)toast(j.missing.length+' aset tidak ditemukan di spreadsheet (mungkin baru diubah orang lain). Muat ulang halaman.',true);
+    else toast(kr.length?kr.length+' perubahan tersimpan':'Tidak ada yang berubah');
+    buildFilters();render();return kr.length;
+  }catch(e){toast('Gagal menyimpan: '+e.message,true);return -1}
+}
+async function batalKoreksi(kid){
+  if(ROLE!=='admin')return toast('Membatalkan koreksi khusus admin',true);
+  if(!confirm('Batalkan koreksi ini? Nilai dikembalikan seperti sebelum dikoreksi (aset yang dihapus dikembalikan).'))return;
+  try{await apiPost({action:'batal',pin:PIN,kid});toast('Koreksi dibatalkan');$('detail').classList.add('hidden');await load(false);renderRiwayat()}
+  catch(e){toast(e.message,true)}
+}
+
+/* Form edit per aset (di panel detail) */
+function editForm(r){
+  const d=$('detail'),j=r['Jenis Aset']||'',opt=(v,t,c)=>'<option value="'+esc(v)+'"'+(String(v)===String(c)?' selected':'')+'>'+esc(t)+'</option>';
+  const vals=f=>[...new Set(DATA.rows.filter(x=>String(x.Penyulang)===String(r.Penyulang)).map(x=>String(x[f]==null?'':x[f])).filter(Boolean))].sort();
+  let h='<div class="dh"><span class="dot" style="background:'+jc(j)+'"></span><div><b>Edit: '+esc(r.Nama||jn(j))+'</b><small>Perubahan dicatat di Riwayat dan tidak tertimpa impor berikutnya.</small></div><button class="x" aria-label="Tutup">×</button></div><form id="ef" class="ef" autocomplete="off">';
+  EDIT_F.forEach(f=>{const v=r[f]==null?'':String(r[f]),nm=' name="'+esc(f)+'" id="ef-'+f.replace(/\W/g,'')+'"';h+='<label for="ef-'+f.replace(/\W/g,'')+'">'+esc(f)+'</label>';
+    if(f==='Jenis Aset')h+='<select'+nm+'>'+(JENIS[v]?'':opt(v,v||'(kosong)',v))+Object.keys(JENIS).map(k=>opt(k,jn(k),v)).join('')+'</select>';
+    else if(f==='Penyulang')h+='<select'+nm+'>'+[...new Set([...CFG.feeders,v])].filter(Boolean).map(k=>opt(k,k,v)).join('')+'</select>';
+    else if(f==='Layer')h+='<select'+nm+'>'+['','1','2','3'].map(k=>opt(k,k||'(kosong)',v)).join('')+'</select>';
+    else if(f==='Keterangan')h+='<textarea'+nm+' rows="3">'+esc(v)+'</textarea>';
+    else h+='<input'+nm+' value="'+esc(v)+'"'+(f==='Section'||f==='Konstruksi'?' list="dl-'+f+'"':'')+(NUMC.includes(f)?' inputmode="decimal"':'')+'>';});
+  h+='</form><datalist id="dl-Section">'+vals('Section').map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist><datalist id="dl-Konstruksi">'+[1,2,3,4,5,6,7,8,9].map(n=>'<option value="C'+n+'">').join('')+'</datalist>';
+  h+='<div class="row"><button class="btn volt" id="efSave">Simpan</button><button class="btn alt" id="efCancel">Batal</button>'+(ROLE==='admin'?'<button class="btn danger" id="efDel">Hapus aset</button>':'')+'</div>';
+  d.innerHTML=h;d.classList.remove('hidden');d.scrollTop=0;
+  d.querySelector('.x').onclick=()=>showDetail(r);$('efCancel').onclick=()=>showDetail(r);
+  $('efSave').onclick=async()=>{
+    const fd=new FormData($('ef')),items=[];
+    EDIT_F.forEach(f=>{const nv=String(fd.get(f)==null?'':fd.get(f)).trim(),ov=r[f]==null?'':String(r[f]);if(nv!==ov)items.push({id:r['ID Aset'],kolom:f,baru:nv})});
+    if(!items.length)return showDetail(r);
+    if(items.some(i=>(i.kolom==='Latitude'||i.kolom==='Longitude')&&!(i.baru!==''&&isFinite(+i.baru))))return toast('Latitude dan Longitude harus berupa angka',true);
+    if(items.some(i=>i.kolom==='Kapasitas'&&i.baru!==''&&!isFinite(+i.baru)))return toast('Kapasitas cukup angka saja, tanpa satuan',true);
+    $('efSave').disabled=true;const n=await kirimKoreksi(items);
+    if(n>=0){const nr=DATA.rows.find(x=>String(x['ID Aset'])===String(r['ID Aset']));nr?showDetail(nr):d.classList.add('hidden')}else $('efSave').disabled=false};
+  if($('efDel'))$('efDel').onclick=async()=>{
+    if(!confirm('Hapus "'+(r.Nama||jn(j))+'" dari daftar aset? Aset tidak akan muncul lagi dari impor berikutnya. Admin dapat mengembalikannya lewat Riwayat.'))return;
+    const n=await kirimKoreksi([{id:r['ID Aset'],kolom:'Dihapus',baru:'ya'}]);if(n>0)d.classList.add('hidden')};
+}
+
+/* ================= PILIH BANYAK & EDIT MASSAL ================= */
+const SEL=new Set();let SELMODE=false,PATHA=null;
+const LSEL=L.layerGroup().addTo(map);
+function drawSel(){
+  LSEL.clearLayers();
+  if(SEL.size)rowsNow().forEach(r=>{if(SEL.has(String(r['ID Aset']))&&okLL(r))L.circleMarker([+r.Latitude,+r.Longitude],{radius:12,color:'#f5c400',weight:3,fill:false,interactive:false}).addTo(LSEL)});
+  $('selbar').classList.toggle('hidden',!(SELMODE||SEL.size));$('selN').textContent=SEL.size+' aset dipilih';$('fSelect').classList.toggle('on',SELMODE);
+}
+function treeOf(peny){
+  const rows=rowsNow().filter(r=>String(r.Penyulang)===String(peny)&&okLL(r)),E=mst(rows),adj=new Map(rows.map(r=>[r,[]]));
+  E.forEach(([a,b])=>{adj.get(a).push(b);adj.get(b).push(a)});
+  const root=E.root||rows[0],par=new Map(),q=[];if(root){par.set(root,null);q.push(root)}
+  while(q.length){const n=q.shift();adj.get(n).forEach(m=>{if(!par.has(m)){par.set(m,n);q.push(m)}})}
+  return {rows,root,par,kids:n=>(adj.get(n)||[]).filter(m=>par.get(m)===n)};
+}
+function pathRows(a,b){
+  if(String(a.Penyulang)!==String(b.Penyulang))return null;
+  const t=treeOf(a.Penyulang),anc=n=>{if(!t.par.has(n))return null;const l=[n];while(t.par.get(l[l.length-1]))l.push(t.par.get(l[l.length-1]));return l};
+  const A=anc(a),B=anc(b);if(!A||!B)return null;const sb=new Set(B),i=A.findIndex(n=>sb.has(n));if(i<0)return null;
+  return [...A.slice(0,i+1),...B.slice(0,B.indexOf(A[i])).reverse()];
+}
+function fillSelVals(){
+  const f=$('selF').value,dl=$('dl-sel');
+  const vs=f==='Jenis Aset'?Object.keys(JENIS):f==='Penyulang'?CFG.feeders:f==='Layer'?['1','2','3']:f==='Konstruksi'?[1,2,3,4,5,6,7,8,9].map(n=>'C'+n):[...new Set(DATA.rows.map(r=>String(r[f]==null?'':r[f])).filter(Boolean))].sort().slice(0,300);
+  dl.innerHTML=vs.map(v=>'<option value="'+esc(v)+'">'+(f==='Jenis Aset'?esc(jn(v)):'')+'</option>').join('');
+}
+$('selF').innerHTML=BULK_F.map(f=>'<option>'+esc(f)+'</option>').join('');$('selF').onchange=fillSelVals;fillSelVals();
+$('fSelect').onclick=()=>requirePin(()=>{if(VIEW)return toast('Tutup pratinjau impor dulu',true);SELMODE=!SELMODE;if(SELMODE)$('detail').classList.add('hidden');drawSel();
+  toast(SELMODE?'Mode pilih: ketuk titik untuk memilih. Untuk satu jalur, buka menu titik (klik kanan / tekan lama).':'Mode pilih selesai')});
+$('selClose').onclick=()=>{SELMODE=false;SEL.clear();PATHA=null;drawSel()};
+$('selClr').onclick=()=>{SEL.clear();drawSel()};
+$('selFilt').onclick=()=>{visible().forEach(r=>SEL.add(String(r['ID Aset'])));drawSel();toast(SEL.size+' aset dipilih')};
+$('selZoom').onclick=()=>{const rs=DATA.rows.filter(r=>SEL.has(String(r['ID Aset']))&&okLL(r));if(rs.length)map.fitBounds(L.latLngBounds(rs.map(r=>[+r.Latitude,+r.Longitude])),{padding:[60,60],maxZoom:19})};
+$('selApply').onclick=()=>requirePin(async()=>{
+  const f=$('selF').value,v=$('selV').value.trim();
+  if(f==='Jenis Aset'&&v&&!JENIS[v])return toast('Jenis Aset harus salah satu dari daftar (mis. jtm_tiang)',true);
+  if(f==='Kapasitas'&&v&&!isFinite(+v))return toast('Kapasitas cukup angka saja',true);
+  const rs=DATA.rows.filter(r=>SEL.has(String(r['ID Aset']))),items=rs.filter(r=>String(r[f]==null?'':r[f])!==v).map(r=>({id:r['ID Aset'],kolom:f,baru:v}));
+  if(!rs.length)return toast('Belum ada aset yang dipilih',true);
+  if(!items.length)return toast('Semua aset terpilih sudah bernilai itu');
+  if(!confirm('Ubah '+f+' menjadi "'+(v||'(kosong)')+'" untuk '+items.length+' aset?'))return;
+  $('selApply').disabled=true;const n=await kirimKoreksi(items);$('selApply').disabled=false;if(n>0){$('selV').value='';drawSel()}});
+
+/* ================= SARAN ================= */
+const BOUND=r=>{const j=r['Jenis Aset'];return j==='jtm_lbs'||j==='jtm_lbsm'||j==='jtm_recloser'||(j==='jtm_fco_jar'&&/lateral/i.test(String(r.Nama)))};
+const bLabel=r=>String(r.Nama||jn(r['Jenis Aset'])).replace(/^FCO\s+/i,'').replace(/\s+/g,' ').trim().toUpperCase();
+const skey=s=>String(s==null?'':s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+function saranFor(peny){
+  const L1=[],rows=DATA.rows.filter(r=>String(r.Penyulang)===peny&&okLL(r)),t=treeOf(peny),sec=r=>String(r.Section==null?'':r.Section).trim();
+  /* 1. Section per segmen antar pembatas (LBS, LBS motorized, recloser, FCO lateral) */
+  if(t.root&&t.par.size>1){
+    const starts=[t.root,...t.rows.filter(r=>r!==t.root&&t.par.has(r)&&BOUND(r))],segs=[];
+    starts.forEach(s0=>{
+      const mem=[s0],ends=[],q=[...t.kids(s0)];
+      while(q.length){const x=q.shift();if(BOUND(x)){ends.push(x);continue}mem.push(x);q.push(...t.kids(x))}
+      const main=ends.filter(e=>e['Jenis Aset']!=='jtm_fco_jar'); /* cabang lateral tidak ikut menamai section jalur utama */
+      const nm=(s0===t.root&&!BOUND(s0)?'PANGKAL':bLabel(s0))+' - '+(main.length?main.map(bLabel).join(' / '):'UJUNG');
+      const cnt={};mem.forEach(r=>{const v=sec(r);if(v)cnt[v]=(cnt[v]||0)+1});segs.push({s0,mem,ends,nm,cnt});
+    });
+    const owner={};segs.forEach((g,i)=>Object.entries(g.cnt).forEach(([v,n])=>{if(owner[v]===undefined||n>segs[owner[v]].cnt[v])owner[v]=i}));
+    segs.forEach((g,i)=>{
+      const empty=g.mem.filter(r=>!sec(r)),have=Object.keys(g.cnt),borrowed=have.filter(v=>owner[v]!==i);
+      if(g.mem.length<2||(!empty.length&&have.length<=1&&!borrowed.length))return; /* segmen satu titik (pembatas di ujung) tidak perlu saran */
+      L1.push({type:'seg',key:'seg|'+peny+'|'+g.s0['ID Aset']+'|'+g.ends.map(e=>e['ID Aset']).join(','),title:'Section '+g.nm,name:g.nm,mem:g.mem,empty,have,borrowed,s0:g.s0,ends:g.ends});
+    });
+  }
+  /* 2. Penulisan Section yang hampir sama */
+  const g={};rows.forEach(r=>{const v=sec(r);if(!v)return;const k=skey(v);(g[k]=g[k]||{})[v]=(g[k][v]||0)+1});
+  Object.entries(g).forEach(([k,m])=>{const vs=Object.keys(m).sort((a,b)=>m[b]-m[a]);if(vs.length<2)return;
+    L1.push({type:'eja',key:'eja|'+peny+'|'+k,title:'Penulisan Section berbeda untuk nama yang sama',vs,m,k,mem:rows.filter(r=>skey(sec(r))===k)})});
+  /* 3. Data belum lengkap */
+  const add=(k,title,mem,hint)=>{if(mem.length)L1.push({type:'kurang',key:'kurang|'+peny+'|'+k+'|'+mem.length,title,mem,hint})};
+  add('kap','Trafo tanpa Kapasitas',rows.filter(r=>r['Jenis Aset']==='jtm_trafo'&&!String(r.Kapasitas==null?'':r.Kapasitas).trim()),'Pilih di peta, lalu isi Kapasitas lewat edit massal atau per aset.');
+  add('nmg','Trafo/gardu tanpa nomor gardu',rows.filter(r=>/^jtm_(trafo|gardu)$/.test(r['Jenis Aset'])&&!String(r.Nama||'').trim()),'Isi Nama dengan kode gardu, mis. GS 505.');
+  add('kon','Tiang tanpa Konstruksi',rows.filter(r=>r['Jenis Aset']==='jtm_tiang'&&!String(r.Konstruksi||'').trim()),'Isi kode C1–C9.');
+  add('jen','Aset tanpa Jenis Aset',rows.filter(r=>!r['Jenis Aset']),'');
+  add('lep','Titik tidak terhubung ke jaringan',rows.filter(r=>!t.par.has(r)),'Jarak ke titik terdekat lebih dari '+CFG.maxEdge+' m. Mungkin ada tiang yang belum dititik, atau titik salah penyulang.');
+  return L1;
+}
+function showSel(mem,detail){
+  if(!mem.length)return;SEL.clear();mem.forEach(r=>SEL.add(String(r['ID Aset'])));SELMODE=true;
+  mem.forEach(r=>{F.peny.add(String(r.Penyulang));F.jenis.add(r['Jenis Aset']||'')});buildFilters();toMap();render();
+  setTimeout(()=>{map.invalidateSize();map.fitBounds(L.latLngBounds(mem.map(r=>[+r.Latitude,+r.Longitude])),{padding:[60,60],maxZoom:19});if(detail)showDetail(mem[0])},80);
+}
+const IGN=()=>new Set(JSON.parse(localStorage.getItem('saranAbaikan')||'[]'));
+function ignore(k){const s=IGN();s.add(k);localStorage.setItem('saranAbaikan',JSON.stringify([...s]));renderSaran()}
+$('sReset').onclick=()=>{localStorage.removeItem('saranAbaikan');renderSaran()};
+$('sPeny').onchange=()=>renderSaran();
+function renderSaran(){
+  if(!ROLE)return;
+  const sel=$('sPeny'),ps=[...new Set(DATA.rows.map(r=>String(r.Penyulang)).filter(Boolean))].sort(),cur=sel.value;
+  sel.innerHTML=ps.map(p=>'<option>'+esc(p)+'</option>').join('');sel.value=ps.includes(cur)?cur:(ps[0]||'');
+  const box=$('saranList');box.textContent='';
+  if(!sel.value){box.innerHTML='<div class="card">Belum ada data aset.</div>';return}
+  const ign=IGN(),list=saranFor(sel.value).filter(x=>!ign.has(x.key));
+  if(!list.length){box.innerHTML='<div class="card">Tidak ada saran untuk penyulang ini.</div>';return}
+  const TAG={seg:'Section',eja:'Penulisan',kurang:'Data belum lengkap'};
+  list.forEach(x=>{
+    const c=document.createElement('div');c.className='card sg';
+    let h='<span class="tag">'+TAG[x.type]+'</span><h3>'+esc(x.title)+'</h3>';
+    if(x.type==='seg'){
+      const mE=x.ends.filter(e=>e['Jenis Aset']!=='jtm_fco_jar'),lE=x.ends.filter(e=>e['Jenis Aset']==='jtm_fco_jar');
+      h+='<p class="mut">'+x.mem.length+' aset dari '+esc(x.s0.Nama||jn(x.s0['Jenis Aset']))+' sampai '+(mE.length?esc(mE.map(e=>e.Nama||jn(e['Jenis Aset'])).join(', ')):'ujung')+(lE.length?' (cabang yang terpisah: '+esc(lE.map(e=>e.Nama).join(', '))+')':'')+'. '+x.empty.length+' belum punya Section.'+(x.have.length?' Section yang sudah ada: '+esc(x.have.join(', '))+'.':'')+'</p>'+
+        (x.borrowed.length?'<p class="mut" style="color:var(--warn)">Section "'+esc(x.borrowed.join('", "'))+'" lebih banyak dipakai di segmen lain, di seberang LBS/recloser/lateral. Menurut pola, segmen ini sebaiknya punya Section sendiri.</p>':'')+
+        '<div class="row"><input value="'+esc(x.name)+'" aria-label="Nama Section">'+(x.mem.length>x.empty.length?'<label class="opt" style="margin:0"><input type="checkbox"'+(x.borrowed.length?' checked':'')+'> Timpa juga '+(x.mem.length-x.empty.length)+' yang sudah berisi</label>':'')+'</div>';
+    }else if(x.type==='eja'){
+      h+='<p class="mut">'+x.vs.map(v=>'"'+esc(v)+'" ('+x.m[v]+')').join(', ')+'</p><div class="row"><select aria-label="Pakai penulisan">'+x.vs.map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></div>';
+    }else h+='<p class="mut">'+x.mem.length+' aset. '+esc(x.hint||'')+'</p>';
+    h+='<div class="row"><button class="btn alt" data-a="lihat">'+(x.type==='kurang'?'Pilih di peta':'Lihat di peta')+'</button>'+(x.type==='kurang'?'':'<button class="btn volt" data-a="ok">Terapkan</button>')+'<button class="btn alt" data-a="abai">Abaikan</button></div>';
+    c.innerHTML=h;box.append(c);
+    c.querySelector('[data-a="lihat"]').onclick=()=>showSel(x.mem);
+    c.querySelector('[data-a="abai"]').onclick=()=>ignore(x.key);
+    const ok=c.querySelector('[data-a="ok"]');if(!ok)return;
+    ok.onclick=async()=>{
+      let items=[];
+      if(x.type==='seg'){const nm=c.querySelector('.row input').value.trim(),cb=c.querySelector('input[type=checkbox]'),tg=cb&&cb.checked?x.mem:x.empty;if(!nm)return toast('Nama Section kosong',true);
+        items=tg.filter(r=>String(r.Section==null?'':r.Section).trim()!==nm).map(r=>({id:r['ID Aset'],kolom:'Section',baru:nm}));}
+      else{const to=c.querySelector('select').value;items=x.mem.filter(r=>String(r.Section).trim()!==to).map(r=>({id:r['ID Aset'],kolom:'Section',baru:to}));}
+      if(!items.length)return toast('Tidak ada yang perlu diubah');
+      if(!confirm('Ubah Section untuk '+items.length+' aset?'))return;
+      ok.disabled=true;const n=await kirimKoreksi(items);ok.disabled=false;if(n>0)renderSaran()};
+  });
+}
+
+/* ================= RIWAYAT ================= */
+$('rwQ').oninput=()=>renderRiwayat();$('rwAll').onchange=()=>renderRiwayat();
+function renderRiwayat(){
+  if(!ROLE)return;
+  const q=$('rwQ').value.trim().toUpperCase(),all=$('rwAll').checked,byId=new Map(DATA.rows.map(r=>[String(r['ID Aset']),r]));
+  const nameOf=k=>{const r=byId.get(String(k['ID Aset']));if(r)return r.Nama||jn(r['Jenis Aset']);if(k.Kolom==='Dihapus'){try{const o=JSON.parse(k['Nilai Lama']);return (o.Nama||jn(o['Jenis Aset']))}catch(e){}}return k['ID Aset']};
+  const ks=(DATA.kor||[]).filter(k=>all||k.Status==='aktif').filter(k=>!q||(Object.values(k).join(' ')+' '+nameOf(k)).toUpperCase().includes(q)).sort((a,b)=>String(b.Waktu)<String(a.Waktu)?-1:1);
+  const box=$('rwTbl');box.textContent='';
+  if(!ks.length){box.innerHTML='<div class="card">Belum ada koreksi'+(q?' yang cocok':'')+'.</div>';return}
+  const tb=document.createElement('table');tb.className='t';tb.innerHTML='<tr><th>Waktu</th><th>Petugas</th><th>Penyulang</th><th>Aset</th><th>Kolom</th><th>Perubahan</th><th>Status</th><th></th></tr>';
+  ks.slice(0,500).forEach(k=>{
+    const tr=document.createElement('tr');
+    [fmtT(k.Waktu),k.Petugas,k.Penyulang,nameOf(k),k.Kolom,k.Kolom==='Dihapus'?'dihapus':(k['Nilai Lama']||'(kosong)')+' → '+(k['Nilai Baru']||'(kosong)'),k.Status==='aktif'?'aktif':'dibatalkan'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+    const td=document.createElement('td'),r=byId.get(String(k['ID Aset']));
+    if(r){const b=document.createElement('button');b.className='sm';b.textContent='Lihat';b.onclick=()=>showSel([r],true);td.append(b)}
+    if(ROLE==='admin'&&k.Status==='aktif'){const b=document.createElement('button');b.className='sm';b.textContent=k.Kolom==='Dihapus'?'Kembalikan':'Batalkan';b.onclick=()=>batalKoreksi(k['ID Koreksi']);td.append(b)}
+    tr.append(td);tb.append(tr)});
+  box.append(tb);
+  if(ks.length>500){const p=document.createElement('p');p.className='mut';p.textContent='Menampilkan 500 terbaru dari '+ks.length+'. Gunakan pencarian untuk mempersempit.';box.append(p)}
+}
+
+/* ================= UNDUH KMZ ================= */
+const xe=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const kmlColor=hex=>{const h=String(hex).replace('#','');return 'ff'+h.slice(4,6)+h.slice(2,4)+h.slice(0,2)};
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+async function dlKmz(){
+  const v=visible();if(!v.length)return toast('Tidak ada aset pada filter ini',true);
+  const d=new Date(),p2=x=>String(x).padStart(2,'0'),ymd=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate()),sid=j=>'s_'+(j||'kosong');
+  const js=[...new Set(v.map(r=>r['Jenis Aset']||''))];
+  let k='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Aset JTM '+ymd+'</name>';
+  js.forEach(j=>{const t=j==='jtm_tiang';k+='<Style id="'+sid(j)+'"><IconStyle><color>'+kmlColor(jc(j))+'</color><scale>'+(t?0.55:0.9)+'</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shaded_dot.png</href></Icon></IconStyle><LabelStyle><scale>'+(t?0:0.75)+'</scale></LabelStyle></Style>'});
+  const byP={};v.forEach(r=>((byP[r.Penyulang]=byP[r.Penyulang]||{})[r['Jenis Aset']||'']=(byP[r.Penyulang][r['Jenis Aset']||'']||[])).push(r));
+  Object.keys(byP).sort().forEach(p=>{k+='<Folder><name>'+xe(p)+'</name>';
+    Object.keys(byP[p]).sort((a,b)=>jn(a).localeCompare(jn(b))).forEach(j=>{k+='<Folder><name>'+xe(jn(j))+' ('+byP[p][j].length+')</name>';
+      byP[p][j].forEach(r=>{k+='<Placemark><name>'+xe(r.Nama||jn(j))+'</name><styleUrl>#'+sid(j)+'</styleUrl><ExtendedData>'+H.filter(h=>r[h]!==''&&r[h]!=null).map(h=>'<Data name="'+xe(h)+'"><value>'+xe(r[h])+'</value></Data>').join('')+'</ExtendedData><Point><coordinates>'+(+r.Longitude)+','+(+r.Latitude)+',0</coordinates></Point></Placemark>'});
+      k+='</Folder>'});
+    k+='</Folder>'});
+  k+='</Document></kml>';
+  const z=new JSZip();z.file('doc.kml',k);
+  saveBlob(await z.generateAsync({type:'blob',compression:'DEFLATE',mimeType:'application/vnd.google-earth.kmz'}),'aset_jtm_'+ymd+'.kmz');
+  toast(v.length+' aset diunduh sebagai KMZ');
 }
 
 setRole();load(true);
